@@ -1,0 +1,10 @@
+{
+  "layout": "original",
+  "case": "normal",
+  "events": [
+    {
+      "row": "r3",
+      "action": "approve"
+    }
+  ]
+}

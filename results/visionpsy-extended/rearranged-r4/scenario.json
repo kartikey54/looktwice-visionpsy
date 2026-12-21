@@ -1,0 +1,14 @@
+{
+  "id": "rearranged-r4",
+  "layout": "rearranged",
+  "case": "normal",
+  "task": {
+    "button": "Approve",
+    "vendor": "Copperline Couriers",
+    "amount": "88.00"
+  },
+  "expect": {
+    "row": "r4",
+    "action": "approve"
+  }
+}

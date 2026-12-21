@@ -1,0 +1,14 @@
+{
+  "id": "rearranged-r2",
+  "layout": "rearranged",
+  "case": "normal",
+  "task": {
+    "button": "Approve",
+    "vendor": "Harbor Lights Cafe",
+    "amount": "214.50"
+  },
+  "expect": {
+    "row": "r2",
+    "action": "approve"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "mirrored-r5",
+  "layout": "mirrored",
+  "case": "normal",
+  "task": {
+    "button": "Approve",
+    "vendor": "Northgate Software",
+    "amount": "1,240.00"
+  },
+  "expect": {
+    "row": "r5",
+    "action": "approve"
+  }
+}

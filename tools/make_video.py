@@ -236,7 +236,8 @@ def scene_results(track, ext, btrack, bext):
         say += (f" On the wider set it completed {ext['tasks_done']} of {ext['tasks_total']} and stopped correctly "
                 f"{ext['correct_stops']} of {ext['stops_total']} times, with {ext['wrong_clicks']} wrong clicks.")
     if bext:
-        say += f" Clicking the model's box directly made {bext['wrong_clicks']} wrong clicks."
+        say += (f" Clicking the box VisionPsy2 returns, with no checks, completed {bext['tasks_done']} of "
+                f"{bext['tasks_total']}.")
     return im, say
 
 

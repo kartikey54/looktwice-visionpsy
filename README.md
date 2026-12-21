@@ -20,7 +20,13 @@ LookTwice reads the screen twice before it acts: once as a whole, once row by ro
 
 Measured on an Apple M1 MacBook Air (16 GB), MPS, bf16. Full tables, traces and the difficult cases are in [RESULTS.md](RESULTS.md).
 
-RESULTS_HEADLINE
+| Tests | Completed | Correct stops | Wrong clicks | Time per run (median) |
+|---|---|---|---|---|
+| Track tests (3 layouts + 2 stops) | **3/3** | **2/2** | **0** | 43 s |
+| Wider: all 6 requests x 3 layouts, stops on every layout | **17/18** | **6/6** | **0** | 45 s |
+| Same model, click its box directly (no checks), wider set | 0/18 | 0/6 | 3 | 8 s |
+
+The one wider miss was a safe stop: VisionPsy2 read "Copperline" as "Copperine" on one card, the two reads disagreed, and the agent did not click.
 
 ## How it works
 
@@ -100,7 +106,7 @@ Reused: VisionPsy2 850M with the official Transformers example, Playwright for s
 
 - One fictional app, one screen size, light theme.
 - The box finder looks for coloured controls; a grey-on-white button would need another finder.
-- 7 to 11 model calls per run, roughly 30 to 60 s on an M1 Air. Fine for approvals, slow for fast UIs.
+- 7 to 9 model calls per run, 34 to 64 s on an M1 Air (median 45 s). Fine for approvals, slow for fast UIs.
 - Conservative by design: when the reads disagree it does nothing.
 
 ## Repo map

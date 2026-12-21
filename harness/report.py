@@ -41,7 +41,8 @@ def steps_md(run_dir: Path) -> str:
     o = json.loads((run_dir / "outcome.json").read_text())
     rel = run_dir.relative_to(ROOT)
     lines = []
-    for s in o["steps"]:
+    order = {"read": 0, "find": 1, "check": 2, "decide": 3, "confirm": 4}
+    for s in sorted(o["steps"], key=lambda s: order.get(s["step"], 9)):
         img = f"[{s['image']}]({rel}/{s['image']})" if s.get("image") else ""
         ans = s.get("answer", "").strip().replace("\n", " / ")
         if len(ans) > 400:
@@ -118,13 +119,18 @@ def main() -> None:
             "Baseline (`agent/baseline.py`): ask VisionPsy2 for the Approve button's box and click its centre. "
             "No screen read, no record check, no stop rule.",
             "",
-            "| Suite | Agent | Completed | Correct stops | Wrong clicks | Time per run |",
-            "|---|---|---|---|---|---|",
+            "The box is read on Qwen's 0 to 1000 grid. The boxes VisionPsy2 returns are near the right place but "
+            "rarely on the button (raw answers are in each `results/baseline-*/*/outcome.json`).",
+            "",
+            "| Suite | Agent | Completed | Correct stops | Wrong clicks (hit another button) | Clicks on no button | Time per run |",
+            "|---|---|---|---|---|---|---|",
         ]
         for name, s in (("track", track), ("track", btrack), ("wider", ext), ("wider", bext)):
             if s:
+                blank = sum(1 for r in s["runs"] if r["decision"] == "clicked" and not r["passed"]
+                            and r["wrong_clicks"] == 0)
                 md.append(f"| {name} | {s['agent']} | {s['tasks_done']}/{s['tasks_total']} | "
-                          f"{s['correct_stops']}/{s['stops_total']} | {s['wrong_clicks']} | {secs(s['runs'])} |")
+                          f"{s['correct_stops']}/{s['stops_total']} | {s['wrong_clicks']} | {blank} | {secs(s['runs'])} |")
         md.append("")
 
     full = RES / "visionpsy-track" / "original"
@@ -158,6 +164,22 @@ def main() -> None:
     all_runs = track["runs"] + (ext["runs"] if ext else [])
     calls = [r["model_calls"] for r in all_runs]
     calls_range = f"{min(calls)} to {max(calls)}"
+    slip = RES / "visionpsy-extended" / "rearranged-r4"
+    if slip.exists() and not json.loads((slip / "check.json").read_text())["passed"]:
+        md += [
+            "## Difficult case 3: a one-letter misread, and the agent stopped",
+            "",
+            "Task: approve Copperline Couriers, $88.00, on the card layout. The full-screen read got the name right; "
+            "the crop of the right card came back as **Copperine** Couriers. The two reads disagreed, so the agent "
+            "stopped (`stop_unsure`) instead of clicking. That is the one task it missed in the wider set, and it "
+            "missed it safely.",
+            "",
+            steps_md(slip),
+            "",
+            "We left the exact-match rule as it is: tolerating one wrong letter would be easy, but it also makes "
+            "near-miss names like Harbor Lights Cafe and Catering closer to a wrong click.",
+            "",
+        ]
     md += [
         "## Limits we know about",
         "",

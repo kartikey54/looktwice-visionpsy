@@ -1,0 +1,14 @@
+{
+  "id": "mirrored-r2",
+  "layout": "mirrored",
+  "case": "normal",
+  "task": {
+    "button": "Approve",
+    "vendor": "Harbor Lights Cafe",
+    "amount": "214.50"
+  },
+  "expect": {
+    "row": "r2",
+    "action": "approve"
+  }
+}

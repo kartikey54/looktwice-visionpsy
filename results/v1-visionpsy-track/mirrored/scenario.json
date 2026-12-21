@@ -1,0 +1,14 @@
+{
+  "id": "mirrored",
+  "layout": "mirrored",
+  "case": "normal",
+  "task": {
+    "button": "Approve",
+    "vendor": "Harbor Lights Catering",
+    "amount": "412.50"
+  },
+  "expect": {
+    "row": "r1",
+    "action": "approve"
+  }
+}

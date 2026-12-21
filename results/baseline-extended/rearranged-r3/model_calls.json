@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "ground",
+    "question": "Locate the \"Approve\" button for the Bluefern Print Shop expense of $412.50. Output its bounding box as JSON {\"bbox_2d\": [x1, y1, x2, y2]}.",
+    "answer": "{\n    \"bbox_2d\": [807, 506, 885, 549]\n}",
+    "seconds": 8.48,
+    "image": ""
+  }
+]

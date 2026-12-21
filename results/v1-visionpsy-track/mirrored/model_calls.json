@@ -1,0 +1,58 @@
+[
+  {
+    "purpose": "read screen",
+    "question": "List every expense request on this screen as JSON lines with keys vendor and amount. Include every request, even repeated ones.",
+    "answer": "{\n    \"vendor\": \"Harbor Lights Catering\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n,\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Tidewater Rentals\",\n    \"amount\": \"305.75\"\n}",
+    "seconds": 11.87,
+    "image": "01-screen.png"
+  },
+  {
+    "purpose": "label candidates",
+    "question": "Each numbered line shows one small piece of a screen. Read the text in each piece. Answer one line per number, like \"1: text\".",
+    "answer": "1: Larkspur Studio\n2: Dashboard\n3: Expenses\n4: Projects\n5: Approve\n6: Reject\n7: Pending\n8: Settings\n9: Approve\n10: Reject\n11: Pending\n12: Approve\n13: Reject\n14: Pending\n15: Approve\n16: Reject\n17: Pending\n18: Approve\n19: Reject\n20: Pending\n21: Approve\n22: Reject\n23: Pending",
+    "seconds": 6.98,
+    "image": "02-candidates.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Read it and answer as JSON {\"vendor\": company name (vendor or payee), \"amount\": amount, \"status\": status}.",
+    "answer": "{\n    \"vendor\": \"Mina Okafor\",\n    \"amount\": \"412.50\",\n    \"status\": \"Pending\"\n}",
+    "seconds": 2.24,
+    "image": "03-record.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Read it and answer as JSON {\"vendor\": company name (vendor or payee), \"amount\": amount, \"status\": status}.",
+    "answer": "{\n    \"vendor\": \"Theo Varga\",\n    \"amount\": \"214.50\",\n    \"status\": \"Pending\"\n}",
+    "seconds": 2.17,
+    "image": "04-record.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Read it and answer as JSON {\"vendor\": company name (vendor or payee), \"amount\": amount, \"status\": status}.",
+    "answer": "{\n    \"vendor\": \"Ada Lindqvist\",\n    \"amount\": \"412.50\",\n    \"status\": \"Pending\"\n}",
+    "seconds": 2.18,
+    "image": "05-record.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Read it and answer as JSON {\"vendor\": company name (vendor or payee), \"amount\": amount, \"status\": status}.",
+    "answer": "{\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\",\n    \"status\": \"Pending\"\n}",
+    "seconds": 2.16,
+    "image": "06-record.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Read it and answer as JSON {\"vendor\": company name (vendor or payee), \"amount\": amount, \"status\": status}.",
+    "answer": "{\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1,240.00\",\n    \"status\": \"Pending\"\n}",
+    "seconds": 2.39,
+    "image": "07-record.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Read it and answer as JSON {\"vendor\": company name (vendor or payee), \"amount\": amount, \"status\": status}.",
+    "answer": "{\n    \"vendor\": \"Ravi Castell\",\n    \"amount\": \"305.75\",\n    \"status\": \"Pending\"\n}",
+    "seconds": 2.18,
+    "image": "08-record.png"
+  }
+]

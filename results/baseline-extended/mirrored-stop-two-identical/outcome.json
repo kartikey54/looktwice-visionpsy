@@ -1,0 +1,16 @@
+{
+  "decision": "clicked",
+  "reason": "clicked (188, 145)",
+  "click": [
+    188,
+    145
+  ],
+  "confirmed": null,
+  "seconds": 8.52,
+  "steps": [
+    {
+      "step": "ground",
+      "answer": "{\n    \"bbox_2d\": [\n        10, 126, 285, 237\n    ]\n}"
+    }
+  ]
+}

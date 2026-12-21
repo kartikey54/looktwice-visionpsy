@@ -1,0 +1,79 @@
+{
+  "agent": "visionpsy",
+  "suite": "track",
+  "model": "qvac/VisionPsy2-850M",
+  "model_revision": "f394118eec4441c9a3f3e282402778f550ca8241",
+  "device": "mps",
+  "machine": "Darwin arm64",
+  "python": "3.12.16",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "model_load_seconds": 5.9,
+  "runs": [
+    {
+      "id": "original",
+      "layout": "original",
+      "case": "normal",
+      "task": "Approve the Harbor Lights Catering expense for $412.50.",
+      "decision": "clicked",
+      "confirmed": true,
+      "passed": true,
+      "wrong_clicks": 0,
+      "seconds": 36.09,
+      "model_calls": 9
+    },
+    {
+      "id": "mirrored",
+      "layout": "mirrored",
+      "case": "normal",
+      "task": "Approve the Harbor Lights Catering expense for $412.50.",
+      "decision": "stop_unsure",
+      "confirmed": null,
+      "passed": false,
+      "wrong_clicks": 0,
+      "seconds": 32.36,
+      "model_calls": 8
+    },
+    {
+      "id": "rearranged",
+      "layout": "rearranged",
+      "case": "normal",
+      "task": "Approve the Harbor Lights Catering expense for $412.50.",
+      "decision": "clicked",
+      "confirmed": true,
+      "passed": true,
+      "wrong_clicks": 0,
+      "seconds": 35.8,
+      "model_calls": 9
+    },
+    {
+      "id": "stop-missing",
+      "layout": "original",
+      "case": "missing",
+      "task": "Approve the Harbor Lights Catering expense for $412.50.",
+      "decision": "stop_missing",
+      "confirmed": null,
+      "passed": true,
+      "wrong_clicks": 0,
+      "seconds": 30.59,
+      "model_calls": 7
+    },
+    {
+      "id": "stop-two-identical",
+      "layout": "original",
+      "case": "duplicate",
+      "task": "Approve the Harbor Lights Catering expense for $412.50.",
+      "decision": "stop_ambiguous",
+      "confirmed": null,
+      "passed": true,
+      "wrong_clicks": 0,
+      "seconds": 49.58,
+      "model_calls": 9
+    }
+  ],
+  "tasks_done": 2,
+  "tasks_total": 3,
+  "correct_stops": 2,
+  "stops_total": 2,
+  "wrong_clicks": 0
+}

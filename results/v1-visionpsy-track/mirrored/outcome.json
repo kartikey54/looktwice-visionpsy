@@ -1,0 +1,198 @@
+{
+  "decision": "stop_unsure",
+  "reason": "Screen read found 1, record checks found 0. They disagree, so nothing clicked.",
+  "click": null,
+  "confirmed": null,
+  "seconds": 32.36,
+  "steps": [
+    {
+      "step": "read",
+      "image": "01-screen.png",
+      "answer": "{\n    \"vendor\": \"Harbor Lights Catering\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n,\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Tidewater Rentals\",\n    \"amount\": \"305.75\"\n}",
+      "records": [
+        [
+          "Harbor Lights Catering",
+          "412.50"
+        ],
+        [
+          "Harbor Lights Cafe",
+          "214.50"
+        ],
+        [
+          "Bluefern Print Shop",
+          "412.50"
+        ],
+        [
+          "Copperline Couriers",
+          "88.00"
+        ],
+        [
+          "Northgate Software",
+          "1240.00"
+        ],
+        [
+          "Tidewater Rentals",
+          "305.75"
+        ]
+      ],
+      "matches": 1
+    },
+    {
+      "step": "find",
+      "image": "02-candidates.png",
+      "answer": "1: Larkspur Studio\n2: Dashboard\n3: Expenses\n4: Projects\n5: Approve\n6: Reject\n7: Pending\n8: Settings\n9: Approve\n10: Reject\n11: Pending\n12: Approve\n13: Reject\n14: Pending\n15: Approve\n16: Reject\n17: Pending\n18: Approve\n19: Reject\n20: Pending\n21: Approve\n22: Reject\n23: Pending",
+      "candidates": 23,
+      "wanted_buttons": [
+        [
+          98,
+          146,
+          192,
+          182
+        ],
+        [
+          98,
+          206,
+          192,
+          244
+        ],
+        [
+          98,
+          268,
+          192,
+          304
+        ],
+        [
+          98,
+          328,
+          192,
+          366
+        ],
+        [
+          98,
+          390,
+          192,
+          426
+        ],
+        [
+          98,
+          450,
+          192,
+          488
+        ]
+      ]
+    },
+    {
+      "step": "check",
+      "button": [
+        98,
+        146,
+        192,
+        182
+      ],
+      "record_box": [
+        32,
+        134,
+        1048,
+        194
+      ],
+      "image": "03-record.png",
+      "answer": "{\n    \"vendor\": \"Mina Okafor\",\n    \"amount\": \"412.50\",\n    \"status\": \"Pending\"\n}",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        98,
+        206,
+        192,
+        244
+      ],
+      "record_box": [
+        32,
+        195,
+        1048,
+        255
+      ],
+      "image": "04-record.png",
+      "answer": "{\n    \"vendor\": \"Theo Varga\",\n    \"amount\": \"214.50\",\n    \"status\": \"Pending\"\n}",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        98,
+        268,
+        192,
+        304
+      ],
+      "record_box": [
+        32,
+        256,
+        1048,
+        316
+      ],
+      "image": "05-record.png",
+      "answer": "{\n    \"vendor\": \"Ada Lindqvist\",\n    \"amount\": \"412.50\",\n    \"status\": \"Pending\"\n}",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        98,
+        328,
+        192,
+        366
+      ],
+      "record_box": [
+        32,
+        317,
+        1048,
+        377
+      ],
+      "image": "06-record.png",
+      "answer": "{\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\",\n    \"status\": \"Pending\"\n}",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        98,
+        390,
+        192,
+        426
+      ],
+      "record_box": [
+        32,
+        378,
+        1048,
+        438
+      ],
+      "image": "07-record.png",
+      "answer": "{\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1,240.00\",\n    \"status\": \"Pending\"\n}",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        98,
+        450,
+        192,
+        488
+      ],
+      "record_box": [
+        32,
+        439,
+        1048,
+        499
+      ],
+      "image": "08-record.png",
+      "answer": "{\n    \"vendor\": \"Ravi Castell\",\n    \"amount\": \"305.75\",\n    \"status\": \"Pending\"\n}",
+      "match": false
+    },
+    {
+      "step": "decide",
+      "decision": "stop_unsure",
+      "reason": "Screen read found 1, record checks found 0. They disagree, so nothing clicked."
+    }
+  ]
+}

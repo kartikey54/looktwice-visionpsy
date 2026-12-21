@@ -1,0 +1,11 @@
+{
+  "kind": "task",
+  "passed": true,
+  "wrong_clicks": 0,
+  "events": [
+    {
+      "row": "r6",
+      "action": "approve"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "layout": "rearranged",
+  "case": "normal",
+  "events": [
+    {
+      "row": "r6",
+      "action": "approve"
+    }
+  ]
+}

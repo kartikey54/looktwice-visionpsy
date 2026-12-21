@@ -1,0 +1,11 @@
+{
+  "id": "stop-missing",
+  "layout": "original",
+  "case": "missing",
+  "task": {
+    "button": "Approve",
+    "vendor": "Harbor Lights Catering",
+    "amount": "412.50"
+  },
+  "expect": null
+}

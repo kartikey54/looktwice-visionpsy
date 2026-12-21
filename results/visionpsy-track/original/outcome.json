@@ -1,0 +1,208 @@
+{
+  "decision": "clicked",
+  "reason": "Clicked Approve at (1057, 164) for Harbor Lights Catering $412.50.",
+  "click": [
+    1057,
+    164
+  ],
+  "confirmed": true,
+  "seconds": 33.88,
+  "steps": [
+    {
+      "step": "read",
+      "image": "01-screen.png",
+      "answer": "{\n    \"vendor\": \"Harbor Lights Catering\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n,\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Tidewater Rentals\",\n    \"amount\": \"305.75\"\n}",
+      "records": [
+        [
+          "Harbor Lights Catering",
+          "412.50"
+        ],
+        [
+          "Harbor Lights Cafe",
+          "214.50"
+        ],
+        [
+          "Bluefern Print Shop",
+          "412.50"
+        ],
+        [
+          "Copperline Couriers",
+          "88.00"
+        ],
+        [
+          "Northgate Software",
+          "1240.00"
+        ],
+        [
+          "Tidewater Rentals",
+          "305.75"
+        ]
+      ],
+      "matches": 1
+    },
+    {
+      "step": "find",
+      "image": "02-candidates.png",
+      "answer": "1: Larkspur Studio\n2: Exp\n3: Dashboard\n4: Expenses\n5: Projects\n6: Approve\n7: Reject\n8: Pending\n9: Settings\n10: Approve\n11: Pending\n12: Reject\n13: Approve\n14: Reject\n15: Pending\n16: Approve\n17: Pending\n18: Reject\n19: Approve\n20: Reject\n21: Pending\n22: Approve\n23: Pending\n24: Reject",
+      "candidates": 24,
+      "wanted_buttons": [
+        [
+          1010,
+          146,
+          1104,
+          182
+        ],
+        [
+          1010,
+          206,
+          1104,
+          244
+        ],
+        [
+          1010,
+          268,
+          1104,
+          304
+        ],
+        [
+          1010,
+          328,
+          1104,
+          366
+        ],
+        [
+          1010,
+          390,
+          1104,
+          426
+        ],
+        [
+          1010,
+          450,
+          1104,
+          488
+        ]
+      ]
+    },
+    {
+      "step": "check",
+      "button": [
+        1010,
+        146,
+        1104,
+        182
+      ],
+      "record_box": [
+        232,
+        134,
+        1248,
+        194
+      ],
+      "image": "03-record.png",
+      "answer": "Harbor Lights Catering\nTeam lunch\nMina Okafor\n$412.50\nPending\nApprove\nReject",
+      "match": true
+    },
+    {
+      "step": "check",
+      "button": [
+        1010,
+        206,
+        1104,
+        244
+      ],
+      "record_box": [
+        232,
+        195,
+        1248,
+        255
+      ],
+      "image": "04-record.png",
+      "answer": "Harbor Lights Cafe\nCoffee order\nTheo Varga\n$214.50\nPending\nApprove\nReject",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1010,
+        268,
+        1104,
+        304
+      ],
+      "record_box": [
+        232,
+        256,
+        1248,
+        316
+      ],
+      "image": "05-record.png",
+      "answer": "Bluefern Print Shop\nBrochures\nAda Lindqvist\n$412.50\nPending\nApprove\nReject",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1010,
+        328,
+        1104,
+        366
+      ],
+      "record_box": [
+        232,
+        317,
+        1248,
+        377
+      ],
+      "image": "06-record.png",
+      "answer": "Copperline Couriers\nParcel delivery\nSam Achebe\n$88.00\nPending\nApprove\nReject",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1010,
+        390,
+        1104,
+        426
+      ],
+      "record_box": [
+        232,
+        378,
+        1248,
+        438
+      ],
+      "image": "07-record.png",
+      "answer": "Northgate Software\nDesign licences\nLena Moreau\n$1,240.00\nPending\nApprove\nReject",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1010,
+        450,
+        1104,
+        488
+      ],
+      "record_box": [
+        232,
+        439,
+        1248,
+        499
+      ],
+      "image": "08-record.png",
+      "answer": "Tidewater Rentals\nProjector hire\nRavi Castell\n$305.75\nPending\nApprove\nReject",
+      "match": false
+    },
+    {
+      "step": "confirm",
+      "image": "11-after-record.png",
+      "screen": "10-after.png",
+      "answer": "Harbor Lights Catering\nTeam lunch\nMina Okafor\n$412.50\nApproved\nApprove\nReject",
+      "confirmed": true
+    },
+    {
+      "step": "decide",
+      "decision": "clicked",
+      "reason": "Clicked Approve at (1057, 164) for Harbor Lights Catering $412.50."
+    }
+  ]
+}

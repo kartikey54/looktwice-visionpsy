@@ -1,0 +1,14 @@
+{
+  "id": "rearranged-r5",
+  "layout": "rearranged",
+  "case": "normal",
+  "task": {
+    "button": "Approve",
+    "vendor": "Northgate Software",
+    "amount": "1,240.00"
+  },
+  "expect": {
+    "row": "r5",
+    "action": "approve"
+  }
+}

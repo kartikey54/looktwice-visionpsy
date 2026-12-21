@@ -1,0 +1,10 @@
+{
+  "layout": "mirrored",
+  "case": "normal",
+  "events": [
+    {
+      "row": "r4",
+      "action": "reject"
+    }
+  ]
+}

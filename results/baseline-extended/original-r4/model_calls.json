@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "ground",
+    "question": "Locate the \"Approve\" button for the Copperline Couriers expense of $88.00. Output its bounding box as JSON {\"bbox_2d\": [x1, y1, x2, y2]}.",
+    "answer": "{\n    \"bbox_2d\": [\n        \"776, 453, 856, 492\"\n    ]\n}",
+    "seconds": 6.88,
+    "image": ""
+  }
+]

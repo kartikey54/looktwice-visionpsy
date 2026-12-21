@@ -17,7 +17,8 @@ def run_baseline(model, task: Task, screen) -> Outcome:
     q = (f'Locate the "{task.button}" button for the {task.vendor} expense of ${task.amount}. '
          'Output its bounding box as JSON {"bbox_2d": [x1, y1, x2, y2]}.')
     ans = model.ask(shot, q, purpose="ground", max_new_tokens=60)
-    nums = [int(n) for n in re.findall(r"-?\d+", ans)[:4]]
+    m = re.search(r"\[([^\]]+)\]", ans)  # the list after "bbox_2d" (not the 2 in its name)
+    nums = [int(float(n)) for n in re.findall(r"-?\d+\.?\d*", m.group(1))][:4] if m else []
     steps = [{"step": "ground", "answer": ans}]
     if len(nums) < 4:
         return Outcome("stop_unsure", "no box returned", seconds=round(time.time() - t0, 2), steps=steps)
