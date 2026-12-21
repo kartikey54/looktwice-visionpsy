@@ -1,0 +1,121 @@
+# LookTwice
+
+A screen agent that reads before it clicks, and stops when it is not sure.
+
+VisionPsy Hackathon, track 02 Computer use. VisionPsy2 850M runs locally on a laptop. The agent sees only screenshots and can only click. All data is fictional.
+
+![The agent's chosen button, marked in red](results/visionpsy-track/original/09-chosen.png)
+
+## The story
+
+Approving expenses is a click you do not want to get wrong. Our fictional "Larkspur Studio" approvals screen asks for one thing:
+
+> Approve the Harbor Lights Catering expense for $412.50.
+
+It also shows Harbor Lights *Cafe* and a Bluefern Print Shop bill for the same $412.50. A careless agent clicks the wrong row. A careless agent also clicks *something* when the target is gone, or when it shows up twice.
+
+LookTwice reads the screen twice before it acts: once as a whole, once row by row. It clicks only when both reads agree on exactly one target. Otherwise it stops and says why.
+
+## Results
+
+Measured on an Apple M1 MacBook Air (16 GB), MPS, bf16. Full tables, traces and the difficult cases are in [RESULTS.md](RESULTS.md).
+
+RESULTS_HEADLINE
+
+## How it works
+
+```mermaid
+flowchart LR
+    S[Screenshot] --> R[1. READ<br/>VisionPsy2 lists every request]
+    S --> F[2. FIND<br/>pixel tool: coloured boxes<br/>VisionPsy2 reads all labels in one call]
+    F --> C[3. CHECK<br/>pixel tool grows each Approve box to its row or card<br/>VisionPsy2 transcribes the crop]
+    R --> D{4. DECIDE<br/>both reads agree<br/>on exactly one?}
+    C --> D
+    D -- yes --> K[click centre of that button] --> V[5. CONFIRM<br/>new screenshot, VisionPsy2 reads the row]
+    D -- 0 found --> M[stop: target missing]
+    D -- 2 or more --> A[stop: ambiguous, ask a person]
+    D -- disagree --> U[stop: unsure]
+    K -.-> L[(app click log)] --> X[checker/check.py<br/>separate from the agent]
+```
+
+What each tool does:
+
+| Tool | Role | Sees |
+|---|---|---|
+| VisionPsy2 850M (`agent/vlm.py`) | Reads the full screen, labels candidate controls, transcribes each row or card, confirms the result | screenshots and crops |
+| Pixel box finder (`agent/screen_tools.py: find_candidates`) | Proposes small coloured boxes. Knows nothing about the app | pixels |
+| Record grower (`container_of`) | Grows a button's box to the nearest enclosing lines: its table row or card | pixels |
+| Decision rule (`agent/agent.py`) | Clicks only on agreement; stops on missing, doubled or disagreeing reads | model answers |
+| Playwright (`harness/run.py: PlaywrightScreen`) | Takes screenshots and sends mouse clicks. The agent gets nothing else | |
+| Checker (`checker/check.py`) | Judges each run from the app's own click log. Never imports agent code | app log |
+
+No page source, no app API, no fixed coordinates: every click point comes from the current screenshot.
+
+Prompts (all in `agent/agent.py`), image always before the question, non-thinking chat template (`enable_thinking=False`, the template renders an empty think block):
+
+- Read: `List every expense request on this screen as JSON lines with keys vendor and amount. Include every request, even repeated ones.`
+- Label: `Each numbered line shows one small piece of a screen. Read the text in each piece. Answer one line per number, like "1: text".`
+- Check and confirm: `This is one record cut from a screen. Write every piece of text in it, one per line.`
+
+## The test screens
+
+| Original | Mirrored | Labels rearranged |
+|---|---|---|
+| ![](tests/fixtures/original-normal.png) | ![](tests/fixtures/mirrored-normal.png) | ![](tests/fixtures/rearranged-normal.png) |
+
+- Mirrored: right-to-left page. Sidebar on the right, columns reversed, Approve on the left, Approve and Reject swapped.
+- Rearranged: cards instead of rows, rows shuffled, labels renamed and moved (Payee, Requested by, Reason), amount first, Reject before Approve.
+- Stop 1, target missing: the Harbor Lights Catering row is removed. The near-miss rows stay.
+- Stop 2, two identical targets: the same request appears twice.
+
+## Run it
+
+Python 3.12, about 2 GB disk for the model. Tested on macOS 27.2 (Apple M1, 16 GB, MPS). CUDA and CPU also work (CPU is slow).
+
+```sh
+git clone https://github.com/kartikey54/looktwice-visionpsy && cd looktwice-visionpsy
+python3.12 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m playwright install chromium
+
+python -m pytest -q                        # 14 fast tests, no model needed
+python -m harness.run --suite track        # the 5 track tests, about 4 min on an M1 Air
+python -m checker.check results/visionpsy-track/mirrored   # re-check any saved run
+./harness/run_all.sh                       # every suite + baseline, then rebuilds RESULTS.md
+```
+
+The model downloads on first run from Hugging Face: `qvac/VisionPsy2-850M` (revision `f394118eec44`). Pin it with `VISIONPSY_MODEL` if needed.
+
+Each run writes `results/<agent>-<suite>/<test>/`: every screenshot and crop, `model_calls.json` (each question, answer and time), `outcome.json` (decision and reason), `app_state.json` (the app's click log) and `check.json` (the checker's verdict).
+
+To watch the app yourself: `python -m app.server` and open http://127.0.0.1:8765.
+
+## What we built this week, and what we reused
+
+Built: the fictional approvals app with three layouts and two stop cases, the agent and its decision rule, the pixel box finder and record grower, the separate checker, the harness, the baseline, the tests and the report.
+
+Reused: VisionPsy2 850M with the official Transformers example, Playwright for screenshots and clicks, Pillow and NumPy. No cloud model, no second planner model.
+
+## Limits
+
+- One fictional app, one screen size, light theme.
+- The box finder looks for coloured controls; a grey-on-white button would need another finder.
+- 7 to 11 model calls per run, roughly 30 to 60 s on an M1 Air. Fine for approvals, slow for fast UIs.
+- Conservative by design: when the reads disagree it does nothing.
+
+## Repo map
+
+```
+app/server.py         fictional app, three layouts, two stop cases, click log
+agent/agent.py        the agent: read, find, check, decide, confirm
+agent/vlm.py          VisionPsy2 wrapper (logs every call)
+agent/screen_tools.py pixel box finder, record grower, montage, marker
+agent/baseline.py     direct box-grounding baseline, for comparison
+checker/check.py      separate result checker
+harness/run.py        runs suites and writes results/
+harness/report.py     builds RESULTS.md from results/
+tools/make_video.py   builds the demo video from saved runs
+tests/                fast tests with a scripted fake model
+```
+
+License: Apache-2.0.
