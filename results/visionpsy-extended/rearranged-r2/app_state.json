@@ -1,6 +1,7 @@
 {
   "layout": "rearranged",
   "case": "normal",
+  "theme": "light",
   "events": [
     {
       "row": "r2",

@@ -2,6 +2,7 @@
   "kind": "task",
   "passed": true,
   "wrong_clicks": 0,
+  "agent_confirmed": true,
   "events": [
     {
       "row": "r5",

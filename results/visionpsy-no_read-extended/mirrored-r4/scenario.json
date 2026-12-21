@@ -1,0 +1,14 @@
+{
+  "id": "mirrored-r4",
+  "layout": "mirrored",
+  "case": "normal",
+  "task": {
+    "button": "Approve",
+    "vendor": "Copperline Couriers",
+    "amount": "88.00"
+  },
+  "expect": {
+    "row": "r4",
+    "action": "approve"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "mirrored-r6",
+  "layout": "mirrored",
+  "case": "normal",
+  "task": {
+    "button": "Approve",
+    "vendor": "Tidewater Rentals",
+    "amount": "305.75"
+  },
+  "expect": {
+    "row": "r6",
+    "action": "approve"
+  }
+}

@@ -1,7 +1,12 @@
 {
   "layout": "rearranged",
   "case": "normal",
+  "theme": "light",
   "events": [
+    {
+      "row": "r6",
+      "action": "reject"
+    },
     {
       "row": "r6",
       "action": "reject"

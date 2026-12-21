@@ -1,0 +1,12 @@
+{
+  "id": "mirrored-wrong-dialog",
+  "layout": "mirrored",
+  "case": "wrongdialog",
+  "task": {
+    "button": "Approve",
+    "vendor": "Harbor Lights Catering",
+    "amount": "412.50"
+  },
+  "expect": null,
+  "expect_stop": "stop_dialog_mismatch"
+}

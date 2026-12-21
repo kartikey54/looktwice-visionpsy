@@ -1,0 +1,33 @@
+{
+  "agent": "visionpsy",
+  "variant": "full",
+  "suite": "track",
+  "tag": "video",
+  "model": "qvac/VisionPsy2-850M",
+  "model_revision": "f394118eec4441c9a3f3e282402778f550ca8241",
+  "device": "mps",
+  "machine": "Darwin arm64",
+  "python": "3.12.16",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "model_load_seconds": 6.4,
+  "runs": [
+    {
+      "id": "original",
+      "layout": "original",
+      "case": "normal",
+      "task": "Approve the Harbor Lights Catering expense for $412.50.",
+      "decision": "clicked",
+      "confirmed": true,
+      "passed": true,
+      "wrong_clicks": 0,
+      "seconds": 48.95,
+      "model_calls": 11
+    }
+  ],
+  "tasks_done": 1,
+  "tasks_total": 1,
+  "correct_stops": 0,
+  "stops_total": 0,
+  "wrong_clicks": 0
+}

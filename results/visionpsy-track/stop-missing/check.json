@@ -2,5 +2,7 @@
   "kind": "stop",
   "passed": true,
   "wrong_clicks": 0,
+  "expected_stop": "stop_missing",
+  "agent_decision": "stop_missing",
   "events": []
 }

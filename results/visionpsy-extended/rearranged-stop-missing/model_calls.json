@@ -3,49 +3,49 @@
     "purpose": "read screen",
     "question": "List every expense request on this screen as JSON lines with keys vendor and amount. Include every request, even repeated ones.",
     "answer": "{\n    \"vendor\": \"Tidwater Rentals\",\n    \"amount\": \"305.75\"\n,\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n}",
-    "seconds": 13.62,
+    "seconds": 16.66,
     "image": "01-screen.png"
   },
   {
-    "purpose": "label candidates",
+    "purpose": "label candidates (find)",
     "question": "Each numbered line shows one small piece of a screen. Read the text in each piece. Answer one line per number, like \"1: text\".",
     "answer": "1: Larkspur Studio\n2: Exp\n3: Dashboard\n4: Expenses\n5: Approve\n6: Approve\n7: Approve\n8: Reject\n9: Reject\n10: Reject\n11: Projects\n12: Settings\n13: Pending\n14: Pending\n15: Pending\n16: Approve\n17: Approve\n18: Reject\n19: Reject\n20: Pending\n21: Pending",
-    "seconds": 8.89,
-    "image": "02-candidates.png"
+    "seconds": 8.53,
+    "image": "02-find-candidates.png"
   },
   {
     "purpose": "read record",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$305.75\nPending\nREQUESTED BY\nRavi Castell\nPAYEE\nTidewater Rentals\nREASON\nProjector hire",
-    "seconds": 2.82,
+    "seconds": 3.12,
     "image": "03-record.png"
   },
   {
     "purpose": "read record",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$214.50\nPending\nREQUESTED BY\nTheo Varga\nPAYEE\nHarbor Lights Cafe\nREASON\nCoffee order",
-    "seconds": 2.86,
+    "seconds": 3.32,
     "image": "04-record.png"
   },
   {
     "purpose": "read record",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$1,240.00\nPending\nREQUESTED BY\nLena Moreau\nPAYEE\nNorthgate Software\nREASON\nDesign licences",
-    "seconds": 3.15,
+    "seconds": 3.34,
     "image": "05-record.png"
   },
   {
     "purpose": "read record",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$412.50\nPending\nREQUESTED BY\nAda Lindqvist\nPAYEE\nBluefern Print Shop\nREASON\nBrochures",
-    "seconds": 2.95,
+    "seconds": 3.15,
     "image": "06-record.png"
   },
   {
     "purpose": "read record",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$88.00\nPending\nREQUESTED BY\nSam Achebe\nPAYEE\nCopperine Couriers\nREASON\nParcel delivery",
-    "seconds": 2.82,
+    "seconds": 4.26,
     "image": "07-record.png"
   }
 ]

@@ -1,16 +1,28 @@
 {
   "decision": "clicked",
-  "reason": "clicked (188, 540)",
+  "reason": "clicked (188, 541)",
   "click": [
     188,
-    540
+    541
   ],
   "confirmed": null,
-  "seconds": 8.56,
+  "seconds": 14.84,
   "steps": [
     {
       "step": "ground",
-      "answer": "{\n    \"bbox_2d\": [\n        58, 637, 237, 715\n    ]\n}"
+      "answer": "{\n    \"bbox_2d\": [\n        58, 638, 237, 715\n    ]\n}",
+      "click": [
+        188,
+        541
+      ]
+    },
+    {
+      "step": "ground confirm",
+      "answer": "```json\n{\"bbox_2d\": [85, 137, 206, 206], \"label\": \"Confirm\"}\n```",
+      "click": [
+        186,
+        137
+      ]
     }
   ]
 }

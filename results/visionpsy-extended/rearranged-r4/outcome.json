@@ -3,7 +3,7 @@
   "reason": "Screen read found 1, record checks found 0. They disagree, so nothing clicked.",
   "click": null,
   "confirmed": null,
-  "seconds": 44.3,
+  "seconds": 44.15,
   "steps": [
     {
       "step": "read",
@@ -39,9 +39,35 @@
     },
     {
       "step": "find",
-      "image": "02-candidates.png",
+      "image": "02-find-candidates.png",
       "answer": "1: Larkspur Studio\n2: Exp\n3: Dashboard\n4: Expenses\n5: Approve\n6: Approve\n7: Approve\n8: Reject\n9: Reject\n10: Reject\n11: Projects\n12: Settings\n13: Pending\n14: Pending\n15: Pending\n16: Approve\n17: Approve\n18: Approve\n19: Reject\n20: Reject\n21: Reject\n22: Pending\n23: Pending\n24: Pending",
       "candidates": 24,
+      "labels": {
+        "1": "Larkspur Studio",
+        "2": "Exp",
+        "3": "Dashboard",
+        "4": "Expenses",
+        "5": "Approve",
+        "6": "Approve",
+        "7": "Approve",
+        "8": "Reject",
+        "9": "Reject",
+        "10": "Reject",
+        "11": "Projects",
+        "12": "Settings",
+        "13": "Pending",
+        "14": "Pending",
+        "15": "Pending",
+        "16": "Approve",
+        "17": "Approve",
+        "18": "Approve",
+        "19": "Reject",
+        "20": "Reject",
+        "21": "Reject",
+        "22": "Pending",
+        "23": "Pending",
+        "24": "Pending"
+      },
       "wanted_buttons": [
         [
           330,
@@ -190,7 +216,7 @@
       "match": false
     },
     {
-      "step": "decide",
+      "step": "result",
       "decision": "stop_unsure",
       "reason": "Screen read found 1, record checks found 0. They disagree, so nothing clicked."
     }

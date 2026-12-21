@@ -1,0 +1,195 @@
+{
+  "decision": "clicked",
+  "reason": "Clicked Approve at (145, 408), then Confirm at (484, 436) for Northgate Software $1,240.00.",
+  "click": [
+    145,
+    408
+  ],
+  "confirmed": true,
+  "seconds": 46.56,
+  "steps": [
+    {
+      "step": "read",
+      "image": "01-screen.png",
+      "answer": "{\n    \"vendor\": \"Harbor Lights Catering\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n,\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Tidewater Rentals\",\n    \"amount\": \"305.75\"\n}",
+      "records": [
+        [
+          "Harbor Lights Catering",
+          "412.50"
+        ],
+        [
+          "Harbor Lights Cafe",
+          "214.50"
+        ],
+        [
+          "Bluefern Print Shop",
+          "412.50"
+        ],
+        [
+          "Copperline Couriers",
+          "88.00"
+        ],
+        [
+          "Northgate Software",
+          "1240.00"
+        ],
+        [
+          "Tidewater Rentals",
+          "305.75"
+        ]
+      ],
+      "matches": 1
+    },
+    {
+      "step": "find",
+      "image": "02-find-candidates.png",
+      "answer": "1: Larkspur Studio\n2: Dashboard\n3: Expenses\n4: Projects\n5: Approve\n6: Reject\n7: Pending\n8: Settings\n9: Approve\n10: Reject\n11: Pending\n12: Approve\n13: Reject\n14: Pending\n15: Approve\n16: Reject\n17: Pending\n18: Approve\n19: Reject\n20: Pending\n21: Approve\n22: Reject\n23: Pending",
+      "candidates": 23,
+      "labels": {
+        "1": "Larkspur Studio",
+        "2": "Dashboard",
+        "3": "Expenses",
+        "4": "Projects",
+        "5": "Approve",
+        "6": "Reject",
+        "7": "Pending",
+        "8": "Settings",
+        "9": "Approve",
+        "10": "Reject",
+        "11": "Pending",
+        "12": "Approve",
+        "13": "Reject",
+        "14": "Pending",
+        "15": "Approve",
+        "16": "Reject",
+        "17": "Pending",
+        "18": "Approve",
+        "19": "Reject",
+        "20": "Pending",
+        "21": "Approve",
+        "22": "Reject",
+        "23": "Pending"
+      },
+      "wanted_buttons": [
+        [
+          98,
+          146,
+          192,
+          182
+        ],
+        [
+          98,
+          206,
+          192,
+          244
+        ],
+        [
+          98,
+          268,
+          192,
+          304
+        ],
+        [
+          98,
+          328,
+          192,
+          366
+        ],
+        [
+          98,
+          390,
+          192,
+          426
+        ],
+        [
+          98,
+          450,
+          192,
+          488
+        ]
+      ]
+    },
+    {
+      "step": "pick",
+      "image": "03-marks.png",
+      "answer": "5",
+      "picked": 5
+    },
+    {
+      "step": "decide",
+      "decision": "click",
+      "button": [
+        98,
+        390,
+        192,
+        426
+      ],
+      "image": "04-chosen.png"
+    },
+    {
+      "step": "dialog",
+      "image": "06-dialog-candidates.png",
+      "answer": "1: Larks\n2: Arkspur Studio\n3: Dashboard\n4: Expenses\n5: Projects\n6: Approve\n7: Reject\n8: Pending\n9: Settings\n10: Approve\n11: Reject\n12: Pending\n13: Approve\n14: Reject\n15: Pending\n16: Approve\n17: Reject\n18: Pending\n19: Approve\n20: Reject\n21: Pending\n22: Confirm\n23: Cancel\n24: Approve\n25: Reject\n26: Pending",
+      "candidates": 26,
+      "labels": {
+        "1": "Larks",
+        "2": "Arkspur Studio",
+        "3": "Dashboard",
+        "4": "Expenses",
+        "5": "Projects",
+        "6": "Approve",
+        "7": "Reject",
+        "8": "Pending",
+        "9": "Settings",
+        "10": "Approve",
+        "11": "Reject",
+        "12": "Pending",
+        "13": "Approve",
+        "14": "Reject",
+        "15": "Pending",
+        "16": "Approve",
+        "17": "Reject",
+        "18": "Pending",
+        "19": "Approve",
+        "20": "Reject",
+        "21": "Pending",
+        "22": "Confirm",
+        "23": "Cancel",
+        "24": "Approve",
+        "25": "Reject",
+        "26": "Pending"
+      },
+      "screen": "05-dialog-screen.png"
+    },
+    {
+      "step": "dialog-check",
+      "image": "07-dialog.png",
+      "answer": "Confirm approval\n?Approve $1,240.00 to Northgate Software\nConfirm\nCancel",
+      "match": true,
+      "button": [
+        438,
+        418,
+        530,
+        454
+      ],
+      "dialog_box": [
+        411,
+        322,
+        869,
+        478
+      ]
+    },
+    {
+      "step": "confirm",
+      "image": "09-after-record.png",
+      "screen": "08-after.png",
+      "answer": "Approve\nReject\nApproved\n$1,240.00\nLena Moreau\nDesign licences\nNorthgate Software",
+      "confirmed": true
+    },
+    {
+      "step": "result",
+      "decision": "clicked",
+      "reason": "Clicked Approve at (145, 408), then Confirm at (484, 436) for Northgate Software $1,240.00."
+    }
+  ]
+}

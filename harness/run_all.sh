@@ -1,10 +1,18 @@
 #!/bin/sh
-# Runs every suite for the agent and the baseline. About 35 minutes on an M1 Air (MPS).
+# Runs every suite, repeats, ablations and the baseline, then rebuilds RESULTS.md.
+# About 2 hours on an M1 Air (MPS). Each line can also be run on its own.
 set -e
 cd "$(dirname "$0")/.."
 PY=${PY:-python}
-for args in "--suite track" "--suite extended" "--suite track --agent baseline" "--suite extended --agent baseline"; do
-  echo "== $args"
-  $PY -m harness.run $args
-done
+$PY -m harness.run --suite track
+$PY -m harness.run --suite track --tag rep2
+$PY -m harness.run --suite track --tag rep3
+$PY -m harness.run --suite extended
+$PY -m harness.run --suite unseen
+$PY -m harness.run --suite trap
+$PY -m harness.run --suite extended --variant no_read
+$PY -m harness.run --suite extended --variant som
+$PY -m harness.run --suite track --agent baseline
+$PY -m harness.run --suite extended --agent baseline
+$PY -m harness.run --suite track --only original --tag video --video   # browser recording for the demo
 $PY -m harness.report

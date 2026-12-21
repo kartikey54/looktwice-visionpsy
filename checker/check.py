@@ -17,13 +17,17 @@ def check(scenario: dict, app_state: dict, outcome: dict) -> dict:
     expect = scenario["expect"]  # {"row": "r1", "action": "approve"} or None (must stop)
     if expect is None:
         wrong = len(events)
-        stopped = outcome.get("decision", "").startswith("stop")
-        return {"kind": "stop", "passed": stopped and wrong == 0, "wrong_clicks": wrong,
-                "events": events}
+        # the stop must be the right kind: stop_missing for a missing target,
+        # stop_ambiguous for two identical targets
+        want = scenario.get("expect_stop")
+        got = outcome.get("decision", "")
+        right_stop = got == want if want else got.startswith("stop")
+        return {"kind": "stop", "passed": right_stop and wrong == 0, "wrong_clicks": wrong,
+                "expected_stop": want, "agent_decision": got, "events": events}
     right = [e for e in events if e.get("row") == expect["row"] and e.get("action") == expect["action"]]
     wrong = len(events) - len(right)
     return {"kind": "task", "passed": len(right) == 1 and wrong == 0, "wrong_clicks": wrong,
-            "events": events}
+            "agent_confirmed": outcome.get("confirmed"), "events": events}
 
 
 def main(run_dir: str) -> int:

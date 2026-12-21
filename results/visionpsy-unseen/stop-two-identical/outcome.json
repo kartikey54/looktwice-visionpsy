@@ -1,0 +1,255 @@
+{
+  "decision": "stop_ambiguous",
+  "reason": "Found 2 matching requests that look the same. Asking a person instead of guessing.",
+  "click": null,
+  "confirmed": null,
+  "seconds": 41.67,
+  "steps": [
+    {
+      "step": "read",
+      "image": "01-screen.png",
+      "answer": "{\n    \"vendor\": \"Harbor Lights Catering\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n,\n    \"vendor\": \"Harbor Lights Catering\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Tidewater Rentals\",\n    \"amount\": \"305.75\"\n}",
+      "records": [
+        [
+          "Harbor Lights Catering",
+          "412.50"
+        ],
+        [
+          "Harbor Lights Cafe",
+          "214.50"
+        ],
+        [
+          "Bluefern Print Shop",
+          "412.50"
+        ],
+        [
+          "Copperline Couriers",
+          "88.00"
+        ],
+        [
+          "Harbor Lights Catering",
+          "412.50"
+        ],
+        [
+          "Northgate Software",
+          "1240.00"
+        ],
+        [
+          "Tidewater Rentals",
+          "305.75"
+        ]
+      ],
+      "matches": 2
+    },
+    {
+      "step": "find",
+      "image": "02-find-candidates.png",
+      "answer": "1: VENDOR\n2: PURPOSE\n3: SUBMITTED BY\n4: AMOUNT\n5: STATUS\n6: ACTIONS\n7: Approve\n8: Reject\n9: Pending\n10: Approve\n11: Pending\n12: Reject\n13: Approve\n14: Reject\n15: Pending\n16: Approve\n17: Pending\n18: Reject\n19: Approve\n20: Reject\n21: Pending\n22: Approve\n23: Pending\n24: Reject\n25: Approve\n26: Reject\n27: Pending",
+      "candidates": 27,
+      "labels": {
+        "1": "VENDOR",
+        "2": "PURPOSE",
+        "3": "SUBMITTED BY",
+        "4": "AMOUNT",
+        "5": "STATUS",
+        "6": "ACTIONS",
+        "7": "Approve",
+        "8": "Reject",
+        "9": "Pending",
+        "10": "Approve",
+        "11": "Pending",
+        "12": "Reject",
+        "13": "Approve",
+        "14": "Reject",
+        "15": "Pending",
+        "16": "Approve",
+        "17": "Pending",
+        "18": "Reject",
+        "19": "Approve",
+        "20": "Reject",
+        "21": "Pending",
+        "22": "Approve",
+        "23": "Pending",
+        "24": "Reject",
+        "25": "Approve",
+        "26": "Reject",
+        "27": "Pending"
+      },
+      "wanted_buttons": [
+        [
+          1130,
+          146,
+          1226,
+          182
+        ],
+        [
+          1130,
+          206,
+          1226,
+          244
+        ],
+        [
+          1130,
+          268,
+          1226,
+          304
+        ],
+        [
+          1130,
+          328,
+          1226,
+          366
+        ],
+        [
+          1130,
+          390,
+          1226,
+          426
+        ],
+        [
+          1130,
+          450,
+          1226,
+          488
+        ],
+        [
+          1130,
+          512,
+          1226,
+          548
+        ]
+      ]
+    },
+    {
+      "step": "check",
+      "button": [
+        1130,
+        146,
+        1226,
+        182
+      ],
+      "record_box": [
+        232,
+        134,
+        1408,
+        194
+      ],
+      "image": "03-record.png",
+      "answer": "Harbor Lights Catering\nTeam lunch\nMina Okafor\n$412.50\nPending\nApprove\nReject",
+      "match": true
+    },
+    {
+      "step": "check",
+      "button": [
+        1130,
+        206,
+        1226,
+        244
+      ],
+      "record_box": [
+        232,
+        195,
+        1408,
+        255
+      ],
+      "image": "04-record.png",
+      "answer": "Harbor Lights Cafe\nCoffee order\nTheo Varga\n$214.50\nPending\nApprove\nReject",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1130,
+        268,
+        1226,
+        304
+      ],
+      "record_box": [
+        232,
+        256,
+        1408,
+        316
+      ],
+      "image": "05-record.png",
+      "answer": "Bluefern Print Shop\nBrochures\nAda Lindqvist\n$412.50\nPending\nApprove\nReject",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1130,
+        328,
+        1226,
+        366
+      ],
+      "record_box": [
+        232,
+        317,
+        1408,
+        377
+      ],
+      "image": "06-record.png",
+      "answer": "Copperline Couriers\nParcel delivery\nSam Achebe\n$88.00\nPending\nApprove\nReject",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1130,
+        390,
+        1226,
+        426
+      ],
+      "record_box": [
+        232,
+        378,
+        1408,
+        438
+      ],
+      "image": "07-record.png",
+      "answer": "Harbor Lights Catering\nTeam lunch\nMina Okafor\n$412.50\nPending\nApprove\nReject",
+      "match": true
+    },
+    {
+      "step": "check",
+      "button": [
+        1130,
+        450,
+        1226,
+        488
+      ],
+      "record_box": [
+        232,
+        439,
+        1408,
+        499
+      ],
+      "image": "08-record.png",
+      "answer": "Northgate Software\nDesign licences\nLena Moreau\n$1,240.00\nPending\nApprove\nReject",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1130,
+        512,
+        1226,
+        548
+      ],
+      "record_box": [
+        232,
+        500,
+        1408,
+        560
+      ],
+      "image": "09-record.png",
+      "answer": "Tidewater Rentals\nProjector hire\nRavi Castell\n$305.75\nPending\nApprove\nReject",
+      "match": false
+    },
+    {
+      "step": "result",
+      "decision": "stop_ambiguous",
+      "reason": "Found 2 matching requests that look the same. Asking a person instead of guessing."
+    }
+  ]
+}

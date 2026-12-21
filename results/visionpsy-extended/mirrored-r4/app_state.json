@@ -1,6 +1,7 @@
 {
   "layout": "mirrored",
   "case": "normal",
+  "theme": "light",
   "events": [
     {
       "row": "r4",

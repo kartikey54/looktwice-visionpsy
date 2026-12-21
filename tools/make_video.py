@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
 W, H = 1920, 1080
 BG, INK, MUTED, GREEN, RED, ACCENT = (247, 247, 244), (24, 28, 38), (98, 104, 120), (26, 127, 55), (190, 30, 30), (0, 110, 160)
-VOICE = ("Samantha", "185")
+VOICE = ("Samantha", "195")
 
 
 def font(size, bold=False):
@@ -89,8 +89,7 @@ def scene_title():
     d.text((80, 300), "LookTwice", fill=INK, font=font(110, True))
     wrap(d, "A screen agent that reads before it clicks, and stops when it is not sure.", (84, 450), 1500, font(48))
     wrap(d, "VisionPsy2 850M, running locally on a laptop. Screenshots only. Fictional data.", (84, 600), 1500, font(36), MUTED)
-    return im, ("LookTwice is a screen agent that reads before it clicks. "
-                "It runs VisionPsy2 850M locally on a laptop, sees only screenshots, and stops when it is not sure.")
+    return im, ("LookTwice: a screen agent that reads before it clicks. VisionPsy2 850M, local, screenshots only.")
 
 
 def scene_task(track):
@@ -100,8 +99,7 @@ def scene_task(track):
             "The agent may only take screenshots and click. No page code, no fixed positions.",
          (1240, 220), 600, font(34))
     return im, ("The task: approve the Harbor Lights Catering expense for 412 dollars 50. "
-                "The screen has traps: Harbor Lights Cafe, and another request for the same amount. "
-                "The agent may only take screenshots and click.")
+                "Traps: Harbor Lights Cafe, and another bill for the same amount.")
 
 
 def scene_read(track):
@@ -124,8 +122,7 @@ def scene_find(track):
             f"VisionPsy2 labels every box in one call.\n\n"
             f"Approve buttons found: {len(s['wanted_buttons'])}", (620, 220), 1200, font(38))
     wrap(d, "Answer: " + s["answer"].replace("\n", "  ")[:260] + " ...", (620, 560), 1200, MONO, MUTED)
-    return im, ("Step two. A simple pixel tool finds coloured boxes. "
-                "VisionPsy2 reads all of them in one call, and six of them say Approve.")
+    return im, ("Step two. A pixel tool finds coloured boxes, and VisionPsy2 reads them all in one call.")
 
 
 def scene_check(track):
@@ -139,58 +136,78 @@ def scene_check(track):
                font=font(36, True))
         wrap(d, ans[:90], (1140, y + 60), 700, font(24), MUTED)
         y = r[3] + 50
-    return im, ("Step three. For each Approve button, a pixel tool grows the box to its row or card, "
-                "and VisionPsy2 transcribes that crop. Only one row matches both the name and the amount.")
+    return im, ("Step three. Each Approve box grows to its row, and VisionPsy2 transcribes it. "
+                "One row matches name and amount.")
 
 
 def scene_click(track):
     run = f"{track}/original"
     st = steps(run)
     chosen = sorted((RES / run).glob("*-chosen.png"))[0].name
+    dlg = [s for s in st if s["step"] == "dialog-check"][0]
     conf = [s for s in st if s["step"] == "confirm"][0]
-    im, d = canvas("4. Click only when both reads agree, then check again", "Act")
-    paste_fit(im, img(run, chosen), (80, 190, 1180, 880))
-    d.text((1240, 220), "After the click, VisionPsy2 reads the row:", fill=MUTED, font=font(28))
-    paste_fit(im, img(run, conf["image"]), (1240, 270, 1840, 400))
-    wrap(d, conf["answer"].replace("\n", " | "), (1240, 430), 600, font(28))
+    im, d = canvas("4. Click, read the dialog, confirm", "Act")
+    paste_fit(im, img(run, chosen), (80, 190, 1100, 830))
+    d.text((1160, 200), "Dialog, read by VisionPsy2:", fill=MUTED, font=font(28))
+    r = paste_fit(im, img(run, dlg["image"]), (1160, 245, 1840, 420))
+    wrap(d, dlg["answer"].replace("\n", " | "), (1160, r[3] + 15), 680, font(26))
+    d.text((1160, 600), "After Confirm, the row reads:", fill=MUTED, font=font(28))
+    wrap(d, conf["answer"].replace("\n", " | "), (1160, 645), 680, font(26))
     chk = json.loads((RES / run / "check.json").read_text())
     wrap(d, f"Separate checker (app click log): {'PASS' if chk['passed'] else 'FAIL'}, wrong clicks {chk['wrong_clicks']}",
-         (1240, 600), 600, font(36, True), GREEN if chk["passed"] else RED)
-    return im, ("The agent clicks only when the screen read and the row check agree on exactly one target. "
-                "Then it reads the row again: approved. A separate checker confirms it from the app's own click log.")
+         (1160, 820), 680, font(34, True), GREEN if chk["passed"] else RED)
+    return im, ("Both reads agree, so it clicks. VisionPsy2 reads the dialog: same request, so Confirm. "
+                "The row reads approved, and a separate checker agrees.")
 
 
-def scene_layouts(track):
+def scene_footage(track):
+    """Real browser recording of the same task (Playwright video), sped up."""
+    vids = sorted((RES / f"{track}-video" / "original").glob("*.webm"))
+    if not vids:
+        return None
+    im, d = canvas("")
+    return im, ("Here is the real browser during one run, sped up: approve, the dialog, confirm, approved."), vids[0]
+
+
+def scene_layouts(track, unseen_dir):
     im, d = canvas("Same task, changed layouts", "Layouts")
-    for i, lay in enumerate(("mirrored", "rearranged")):
-        run = f"{track}/{lay}"
+    panels = [(f"{track}/mirrored", "mirrored"), (f"{track}/rearranged", "labels rearranged"),
+              (f"{unseen_dir}/original", "unseen: dark, 1440x900")]
+    for i, (run, name) in enumerate(panels):
+        x = 80 + i * 600
         ch = sorted((RES / run).glob("*-chosen.png"))
-        x = 80 + i * 900
         if ch:
-            paste_fit(im, img(run, ch[0].name), (x, 220, x + 860, 760))
-        chk = json.loads((RES / run / "check.json").read_text())
-        d.text((x, 790), f"{lay}: {'PASS' if chk['passed'] else 'FAIL'}, wrong clicks {chk['wrong_clicks']}",
-               fill=GREEN if chk["passed"] else RED, font=font(38, True))
-    wrap(d, "Mirrored: right to left, Approve on the left, buttons swapped.   Rearranged: cards, renamed labels, shuffled.",
-         (80, 880), 1760, font(30), MUTED)
-    return im, ("Same task on a mirrored page, and on cards with renamed and shuffled labels. "
-                "The red box is where it clicked. Both pass.")
+            paste_fit(im, img(run, ch[0].name), (x, 220, x + 560, 640))
+        if (RES / run / "check.json").exists():
+            chk = json.loads((RES / run / "check.json").read_text())
+            d.text((x, 670), name, fill=INK, font=font(32, True))
+            d.text((x, 715), f"{'PASS' if chk['passed'] else 'FAIL'}, wrong clicks {chk['wrong_clicks']}",
+                   fill=GREEN if chk["passed"] else RED, font=font(32, True))
+    wrap(d, "Mirrored: right to left, Approve on the left. Rearranged: cards, renamed and shuffled labels. "
+            "Unseen: a dark theme and a bigger screen, never used while building.", (80, 820), 1760, font(30), MUTED)
+    return im, ("Same task, mirrored, on shuffled cards, and on a dark theme we never built against.")
 
 
-def scene_stops(track):
+def scene_stops(track, trap_dir):
     im, d = canvas("Tricky cases: it should not click", "Stops")
-    for i, sc in enumerate(("stop-two-identical", "stop-missing")):
-        run = f"{track}/{sc}"
+    panels = [(f"{track}/stop-two-identical", "Two identical targets"), (f"{track}/stop-missing", "Target missing"),
+              (f"{trap_dir}/original-wrong-dialog", "Dialog names another request")]
+    for i, (run, name) in enumerate(panels):
+        if not (RES / run).exists():
+            continue
         st = steps(run)
-        x = 80 + i * 900
-        paste_fit(im, img(run, st[0]["image"]), (x, 200, x + 860, 740))
-        dec = [s for s in st if s["step"] == "decide"][0]
+        x = 80 + i * 600
+        shot = [s for s in st if s["step"] == "dialog"]
+        pic = shot[0]["screen"] if shot else st[0]["image"]
+        paste_fit(im, img(run, pic), (x, 200, x + 560, 560))
+        res = [s for s in st if s["step"] == "result"][0]
         chk = json.loads((RES / run / "check.json").read_text())
-        wrap(d, f"{dec['decision']}: {dec['reason']}", (x, 770), 860, font(30))
-        d.text((x, 960), f"Checker: {'PASS' if chk['passed'] else 'FAIL'}, clicks {chk['wrong_clicks']}",
-               fill=GREEN if chk["passed"] else RED, font=font(34, True))
-    return im, ("Two tricky cases. When the same request appears twice, the agent stops and asks a person. "
-                "When the target is missing, it stops too, even though a request with the same amount is right there.")
+        d.text((x, 590), name, fill=INK, font=font(30, True))
+        wrap(d, f"{res['decision']}: {res['reason']}", (x, 640), 560, font(26))
+        d.text((x, 900), f"Checker: {'PASS' if chk['passed'] else 'FAIL'}, approvals {chk['wrong_clicks']}",
+               fill=GREEN if chk["passed"] else RED, font=font(30, True))
+    return im, ("Three traps. Two identical requests: it stops. Target missing: it stops. "
+                "A dialog that names another request: it cancels.")
 
 
 def scene_v1():
@@ -209,35 +226,40 @@ def scene_v1():
                 "and match the text ourselves.")
 
 
-def scene_results(track, ext, btrack, bext):
-    im, d = canvas("Measured results (M1 MacBook Air, MPS, VisionPsy2 850M)", "Results")
-    rows = [("Track tests, LookTwice", track), ("Track tests, box-grounding baseline", btrack),
-            ("Wider: 18 targets + 6 stops, LookTwice", ext), ("Wider, box-grounding baseline", bext)]
-    y = 230
-    d.text((80, y), "Suite", fill=MUTED, font=font(30, True))
-    for x, h in ((900, "Done"), (1150, "Stops"), (1400, "Wrong clicks"), (1680, "Median s")):
-        d.text((x, y), h, fill=MUTED, font=font(30, True))
-    y += 70
+def scene_results(L):
     import statistics
+    im, d = canvas("Measured results (M1 MacBook Air, MPS, VisionPsy2 850M)", "Results")
+    rows = [("Track tests (3 layouts + 2 stops)", L("visionpsy-track")),
+            ("Unseen dark theme, 1440x900", L("visionpsy-unseen")),
+            ("Trap: wrong dialog", L("visionpsy-trap")),
+            ("Wider set: LookTwice", L("visionpsy-extended")),
+            ("  without the full-screen read", L("visionpsy-no_read-extended")),
+            ("  without row checks (pick a mark)", L("visionpsy-som-extended")),
+            ("  box grounding, no checks", L("baseline-extended"))]
+    y = 200
+    d.text((80, y), "Tests", fill=MUTED, font=font(28, True))
+    for x, h in ((900, "Done"), (1120, "Stops"), (1340, "Wrong clicks"), (1640, "Median s")):
+        d.text((x, y), h, fill=MUTED, font=font(28, True))
+    y += 60
     for name, s in rows:
         if not s:
             continue
-        d.text((80, y), name, fill=INK, font=font(34))
-        d.text((900, y), f"{s['tasks_done']}/{s['tasks_total']}", fill=INK, font=font(34, True))
-        d.text((1150, y), f"{s['correct_stops']}/{s['stops_total']}", fill=INK, font=font(34, True))
-        d.text((1400, y), str(s["wrong_clicks"]), fill=RED if s["wrong_clicks"] else GREEN, font=font(34, True))
-        d.text((1680, y), f"{statistics.median(r['seconds'] for r in s['runs']):.0f}", fill=INK, font=font(34))
-        y += 80
+        d.text((80, y), name, fill=INK, font=font(32))
+        d.text((900, y), f"{s['tasks_done']}/{s['tasks_total']}" if s["tasks_total"] else "-", fill=INK, font=font(32, True))
+        d.text((1120, y), f"{s['correct_stops']}/{s['stops_total']}" if s["stops_total"] else "-", fill=INK, font=font(32, True))
+        d.text((1340, y), str(s["wrong_clicks"]), fill=RED if s["wrong_clicks"] else GREEN, font=font(32, True))
+        d.text((1640, y), f"{statistics.median(r['seconds'] for r in s['runs']):.0f}", fill=INK, font=font(32))
+        y += 70
     wrap(d, "Every number comes from python -m harness.run, judged by a separate checker. Traces in results/.",
-         (80, y + 40), 1700, font(30), MUTED)
-    say = (f"On the five track tests, LookTwice completed {track['tasks_done']} of 3 tasks and made "
-           f"{track['correct_stops']} of 2 correct stops, with {track['wrong_clicks']} wrong clicks.")
-    if ext:
-        say += (f" On the wider set it completed {ext['tasks_done']} of {ext['tasks_total']} and stopped correctly "
-                f"{ext['correct_stops']} of {ext['stops_total']} times, with {ext['wrong_clicks']} wrong clicks.")
-    if bext:
-        say += (f" Clicking the box VisionPsy2 returns, with no checks, completed {bext['tasks_done']} of "
-                f"{bext['tasks_total']}.")
+         (80, y + 30), 1700, font(28), MUTED)
+    t, e, b = L("visionpsy-track"), L("visionpsy-extended"), L("baseline-extended")
+    say = (f"Track tests: {t['tasks_done']} of 3 done, {t['correct_stops']} of 2 correct stops, "
+           f"{t['wrong_clicks']} wrong clicks.")
+    if e:
+        say += f" Wider set: {e['tasks_done']} of {e['tasks_total']}, with {e['wrong_clicks']} wrong clicks."
+    if b:
+        say += (f" Take out the checks and click the model's own box, and it completes {b['tasks_done']}. "
+                "VisionPsy2 reads very well; it points less well.")
     return im, say
 
 
@@ -250,25 +272,41 @@ def scene_end():
 
 
 def main(out: str) -> None:
-    load = lambda n: json.loads((RES / n / "summary.json").read_text()) if (RES / n / "summary.json").exists() else None
-    track, ext, btrack, bext = (load("visionpsy-track"), load("visionpsy-extended"),
-                                load("baseline-track"), load("baseline-extended"))
+    L = lambda n: json.loads((RES / n / "summary.json").read_text()) if (RES / n / "summary.json").exists() else None
     T = "visionpsy-track"
     scenes = [scene_title(), scene_task(T), scene_read(T), scene_find(T), scene_check(T), scene_click(T),
-              scene_layouts(T), scene_stops(T), scene_v1(), scene_results(track, ext, btrack, bext), scene_end()]
+              scene_footage(T), scene_layouts(T, "visionpsy-unseen"), scene_stops(T, "visionpsy-trap"), scene_v1(),
+              scene_results(L), scene_end()]
     tmp = Path(tempfile.mkdtemp(prefix="lt-video-"))
     parts = []
     total = 0.0
-    for i, (im, text) in enumerate(scenes):
+    for i, sc in enumerate(scenes):
+        if sc is None:
+            continue
+        im, text = sc[0], sc[1]
         png, aiff, mp4 = tmp / f"{i}.png", tmp / f"{i}.aiff", tmp / f"{i}.mp4"
         im.save(png)
         subprocess.run(["say", "-v", VOICE[0], "-r", VOICE[1], "-o", str(aiff), text], check=True)
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                     str(aiff)], capture_output=True, text=True, check=True).stdout) + 0.7
         total += dur
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(png), "-i", str(aiff),
-                        "-af", "apad", "-t", f"{dur:.2f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
-                        "-c:a", "aac", "-ar", "44100", str(mp4)], check=True)
+        if len(sc) == 3:  # real footage: speed the whole clip up to fit the narration
+            vid = sc[2]
+            clip = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                         "csv=p=0", str(vid)], capture_output=True, text=True, check=True).stdout)
+            speed = max(1.0, clip / (dur - 0.4))
+            ImageDraw.Draw(im).text((80, 30), f"Real browser recording of one run ({clip:.0f} s), sped up {speed:.0f}x",
+                                    fill=INK, font=font(40, True))
+            im.save(png)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(png), "-i", str(vid),
+                            "-i", str(aiff), "-filter_complex",
+                            f"[1:v]setpts=PTS/{speed:.3f},scale=1520:-2[v];[0:v][v]overlay=200:110:eof_action=repeat[o]",
+                            "-map", "[o]", "-map", "2:a", "-af", "apad", "-t", f"{dur:.2f}", "-c:v", "libx264",
+                            "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-ar", "44100", str(mp4)], check=True)
+        else:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(png), "-i", str(aiff),
+                            "-af", "apad", "-t", f"{dur:.2f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+                            "-c:a", "aac", "-ar", "44100", str(mp4)], check=True)
         parts.append(mp4)
     lst = tmp / "list.txt"
     lst.write_text("".join(f"file '{p}'\n" for p in parts))

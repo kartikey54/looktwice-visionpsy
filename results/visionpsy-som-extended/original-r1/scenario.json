@@ -1,0 +1,14 @@
+{
+  "id": "original-r1",
+  "layout": "original",
+  "case": "normal",
+  "task": {
+    "button": "Approve",
+    "vendor": "Harbor Lights Catering",
+    "amount": "412.50"
+  },
+  "expect": {
+    "row": "r1",
+    "action": "approve"
+  }
+}

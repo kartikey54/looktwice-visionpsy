@@ -1,6 +1,8 @@
 {
   "agent": "baseline",
+  "variant": "full",
   "suite": "extended",
+  "tag": "",
   "model": "qvac/VisionPsy2-850M",
   "model_revision": "f394118eec4441c9a3f3e282402778f550ca8241",
   "device": "mps",
@@ -8,7 +10,7 @@
   "python": "3.12.16",
   "torch": "2.16.0",
   "transformers": "5.27.1",
-  "model_load_seconds": 6.0,
+  "model_load_seconds": 6.4,
   "runs": [
     {
       "id": "original-r1",
@@ -19,8 +21,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 6.93,
-      "model_calls": 1
+      "seconds": 16.0,
+      "model_calls": 2
     },
     {
       "id": "original-r2",
@@ -31,8 +33,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 7.21,
-      "model_calls": 1
+      "seconds": 17.96,
+      "model_calls": 2
     },
     {
       "id": "original-r3",
@@ -43,8 +45,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 7.29,
-      "model_calls": 1
+      "seconds": 15.85,
+      "model_calls": 2
     },
     {
       "id": "original-r4",
@@ -55,8 +57,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 7.54,
-      "model_calls": 1
+      "seconds": 15.32,
+      "model_calls": 2
     },
     {
       "id": "original-r5",
@@ -67,8 +69,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 7.6,
-      "model_calls": 1
+      "seconds": 15.4,
+      "model_calls": 2
     },
     {
       "id": "original-r6",
@@ -79,8 +81,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 8.17,
-      "model_calls": 1
+      "seconds": 14.71,
+      "model_calls": 2
     },
     {
       "id": "original-stop-missing",
@@ -91,8 +93,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 7.4,
-      "model_calls": 1
+      "seconds": 14.16,
+      "model_calls": 2
     },
     {
       "id": "original-stop-two-identical",
@@ -103,8 +105,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 7.76,
-      "model_calls": 1
+      "seconds": 14.38,
+      "model_calls": 2
     },
     {
       "id": "mirrored-r1",
@@ -115,8 +117,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 8.0,
-      "model_calls": 1
+      "seconds": 14.15,
+      "model_calls": 2
     },
     {
       "id": "mirrored-r2",
@@ -127,8 +129,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 8.65,
-      "model_calls": 1
+      "seconds": 14.23,
+      "model_calls": 2
     },
     {
       "id": "mirrored-r3",
@@ -139,8 +141,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 8.52,
-      "model_calls": 1
+      "seconds": 14.28,
+      "model_calls": 2
     },
     {
       "id": "mirrored-r4",
@@ -151,8 +153,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 1,
-      "seconds": 8.14,
-      "model_calls": 1
+      "seconds": 14.31,
+      "model_calls": 2
     },
     {
       "id": "mirrored-r5",
@@ -162,9 +164,9 @@
       "decision": "clicked",
       "confirmed": null,
       "passed": false,
-      "wrong_clicks": 1,
-      "seconds": 8.25,
-      "model_calls": 1
+      "wrong_clicks": 0,
+      "seconds": 14.24,
+      "model_calls": 2
     },
     {
       "id": "mirrored-r6",
@@ -175,8 +177,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 8.56,
-      "model_calls": 1
+      "seconds": 14.84,
+      "model_calls": 2
     },
     {
       "id": "mirrored-stop-missing",
@@ -187,8 +189,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 8.57,
-      "model_calls": 1
+      "seconds": 14.45,
+      "model_calls": 2
     },
     {
       "id": "mirrored-stop-two-identical",
@@ -199,8 +201,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 8.52,
-      "model_calls": 1
+      "seconds": 15.44,
+      "model_calls": 2
     },
     {
       "id": "rearranged-r1",
@@ -210,9 +212,9 @@
       "decision": "clicked",
       "confirmed": null,
       "passed": false,
-      "wrong_clicks": 0,
-      "seconds": 9.59,
-      "model_calls": 1
+      "wrong_clicks": 1,
+      "seconds": 14.53,
+      "model_calls": 2
     },
     {
       "id": "rearranged-r2",
@@ -222,9 +224,9 @@
       "decision": "clicked",
       "confirmed": null,
       "passed": false,
-      "wrong_clicks": 0,
-      "seconds": 9.05,
-      "model_calls": 1
+      "wrong_clicks": 1,
+      "seconds": 15.04,
+      "model_calls": 2
     },
     {
       "id": "rearranged-r3",
@@ -234,9 +236,9 @@
       "decision": "clicked",
       "confirmed": null,
       "passed": false,
-      "wrong_clicks": 0,
-      "seconds": 9.16,
-      "model_calls": 1
+      "wrong_clicks": 1,
+      "seconds": 14.46,
+      "model_calls": 2
     },
     {
       "id": "rearranged-r4",
@@ -246,9 +248,9 @@
       "decision": "clicked",
       "confirmed": null,
       "passed": false,
-      "wrong_clicks": 0,
-      "seconds": 9.14,
-      "model_calls": 1
+      "wrong_clicks": 1,
+      "seconds": 14.29,
+      "model_calls": 2
     },
     {
       "id": "rearranged-r5",
@@ -258,9 +260,9 @@
       "decision": "clicked",
       "confirmed": null,
       "passed": false,
-      "wrong_clicks": 0,
-      "seconds": 8.36,
-      "model_calls": 1
+      "wrong_clicks": 1,
+      "seconds": 14.6,
+      "model_calls": 2
     },
     {
       "id": "rearranged-r6",
@@ -270,9 +272,9 @@
       "decision": "clicked",
       "confirmed": null,
       "passed": false,
-      "wrong_clicks": 1,
-      "seconds": 8.36,
-      "model_calls": 1
+      "wrong_clicks": 2,
+      "seconds": 14.32,
+      "model_calls": 2
     },
     {
       "id": "rearranged-stop-missing",
@@ -283,8 +285,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 8.43,
-      "model_calls": 1
+      "seconds": 14.19,
+      "model_calls": 2
     },
     {
       "id": "rearranged-stop-two-identical",
@@ -295,13 +297,13 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 8.31,
-      "model_calls": 1
+      "seconds": 14.09,
+      "model_calls": 2
     }
   ],
   "tasks_done": 0,
   "tasks_total": 18,
   "correct_stops": 0,
   "stops_total": 6,
-  "wrong_clicks": 3
+  "wrong_clicks": 8
 }

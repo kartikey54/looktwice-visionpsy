@@ -7,5 +7,6 @@
     "vendor": "Harbor Lights Catering",
     "amount": "412.50"
   },
-  "expect": null
+  "expect": null,
+  "expect_stop": "stop_missing"
 }

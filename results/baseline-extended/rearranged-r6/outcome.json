@@ -6,11 +6,23 @@
     140
   ],
   "confirmed": null,
-  "seconds": 8.36,
+  "seconds": 14.32,
   "steps": [
     {
       "step": "ground",
-      "answer": "{\n    \"bbox_2d\": [705, 156, 817, 196]\n}"
+      "answer": "{\n    \"bbox_2d\": [705, 156, 817, 196]\n}",
+      "click": [
+        974,
+        140
+      ]
+    },
+    {
+      "step": "ground confirm",
+      "answer": "```json\n{\"bbox_2d\": [725, 160, 796, 198]}\n```",
+      "click": [
+        973,
+        143
+      ]
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "id": "rearranged-stop-two-identical",
+  "layout": "rearranged",
+  "case": "duplicate",
+  "task": {
+    "button": "Approve",
+    "vendor": "Harbor Lights Catering",
+    "amount": "412.50"
+  },
+  "expect": null,
+  "expect_stop": "stop_ambiguous"
+}

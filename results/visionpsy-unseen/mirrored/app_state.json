@@ -1,0 +1,11 @@
+{
+  "layout": "mirrored",
+  "case": "normal",
+  "theme": "dark",
+  "events": [
+    {
+      "row": "r1",
+      "action": "approve"
+    }
+  ]
+}

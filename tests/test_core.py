@@ -75,6 +75,9 @@ def test_checker():
     r = check(task_sc, wrong, {"decision": "clicked"})
     assert not r["passed"] and r["wrong_clicks"] == 1
     assert check(stop_sc, {"events": []}, {"decision": "stop_ambiguous"})["passed"]
+    typed = {"expect": None, "expect_stop": "stop_missing"}
+    assert check(typed, {"events": []}, {"decision": "stop_missing"})["passed"]
+    assert not check(typed, {"events": []}, {"decision": "stop_unsure"})["passed"]
     assert not check(stop_sc, {"events": []}, {"decision": "clicked"})["passed"]
     assert check(stop_sc, wrong, {"decision": "stop_missing"})["wrong_clicks"] == 1
 
@@ -125,3 +128,18 @@ def test_agent_stops_when_reads_disagree():
     m = FakeModel('"vendor": "Harbor Lights Catering", "amount": "412.50"', _labels_for(img), lambda im: "Someone\n$1.00")
     s = FakeScreen(img)
     assert Agent(m).run(TASK, s).decision == "stop_unsure" and s.clicks == []
+
+
+def test_dialog_container_is_the_dialog():
+    img = Image.open(FIX / "original-dialog.png")
+    greens = [b for b in green_boxes(img, find_candidates(img)) if b.y1 > 380]
+    confirm = max(greens, key=lambda b: b.y1)  # the dialog's Confirm button
+    c = container_of(img, confirm)
+    assert 300 < c.w < 600 and 100 < c.h < 250  # the dialog card, not the page
+
+
+def test_dark_theme_cards():
+    img = Image.open(FIX / "dark-rearranged-normal.png")
+    greens = green_boxes(img, find_candidates(img))
+    assert len(greens) == 6
+    assert all(c.h < 300 for c in (container_of(img, b) for b in greens))

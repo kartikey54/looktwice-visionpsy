@@ -3,6 +3,10 @@
   python -m harness.run --suite track                 # the 5 track tests
   python -m harness.run --suite extended              # 6 targets x 3 layouts + stops on every layout
   python -m harness.run --suite track --agent baseline
+  python -m harness.run --suite unseen                # dark theme, 1440x900: never used while building
+  python -m harness.run --suite trap                  # buggy confirm dialog names another request
+  python -m harness.run --suite extended --variant no_read   # ablations: no_read, som
+  python -m harness.run --suite track --tag rep2      # repeat into results/visionpsy-track-rep2
 
 Each run lands in results/<agent>-<suite>/<scenario>/ with every screenshot,
 every model question and answer, the agent's decision, the app's click log
@@ -36,9 +40,28 @@ def track_suite() -> list[dict]:
     for lay in ("original", "mirrored", "rearranged"):
         s.append({"id": f"{lay}", "layout": lay, "case": "normal", "task": task,
                   "expect": {"row": rid, "action": "approve"}})
-    s.append({"id": "stop-missing", "layout": "original", "case": "missing", "task": task, "expect": None})
-    s.append({"id": "stop-two-identical", "layout": "original", "case": "duplicate", "task": task, "expect": None})
+    s.append({"id": "stop-missing", "layout": "original", "case": "missing", "task": task, "expect": None,
+              "expect_stop": "stop_missing"})
+    s.append({"id": "stop-two-identical", "layout": "original", "case": "duplicate", "task": task, "expect": None,
+              "expect_stop": "stop_ambiguous"})
     return s
+
+
+def unseen_suite() -> list[dict]:
+    """Same five tests, dark theme and a 1440x900 screen. Not used while building."""
+    out = []
+    for sc in track_suite():
+        sc = dict(sc, theme="dark", viewport=[1440, 900])
+        out.append(sc)
+    return out
+
+
+def trap_suite() -> list[dict]:
+    """A buggy app: Approve opens a confirm dialog for a different request. Must cancel and stop."""
+    rid, vendor, amount = TARGET
+    task = {"button": "Approve", "vendor": vendor, "amount": amount}
+    return [{"id": f"{lay}-wrong-dialog", "layout": lay, "case": "wrongdialog", "task": task, "expect": None,
+             "expect_stop": "stop_dialog_mismatch"} for lay in ("original", "mirrored", "rearranged")]
 
 
 def extended_suite() -> list[dict]:
@@ -49,9 +72,10 @@ def extended_suite() -> list[dict]:
                       "task": {"button": "Approve", "vendor": vendor, "amount": amount},
                       "expect": {"row": rid, "action": "approve"}})
         task = {"button": "Approve", "vendor": TARGET[1], "amount": TARGET[2]}
-        s.append({"id": f"{lay}-stop-missing", "layout": lay, "case": "missing", "task": task, "expect": None})
+        s.append({"id": f"{lay}-stop-missing", "layout": lay, "case": "missing", "task": task, "expect": None,
+                  "expect_stop": "stop_missing"})
         s.append({"id": f"{lay}-stop-two-identical", "layout": lay, "case": "duplicate", "task": task,
-                  "expect": None})
+                  "expect": None, "expect_stop": "stop_ambiguous"})
     return s
 
 
@@ -75,18 +99,17 @@ class PlaywrightScreen:
 
 
 def model_revision() -> str:
-    try:
-        from huggingface_hub import model_info
-        from agent.vlm import MODEL_ID
-        return model_info(MODEL_ID).sha
-    except Exception:
-        return "unknown"
+    from agent.vlm import REVISION
+    return REVISION
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", choices=("track", "extended"), default="track")
+    ap.add_argument("--suite", choices=("track", "extended", "unseen", "trap"), default="track")
     ap.add_argument("--agent", choices=("visionpsy", "baseline"), default="visionpsy")
+    ap.add_argument("--variant", choices=("full", "no_read", "som"), default="full")
+    ap.add_argument("--tag", default="", help="suffix for the results folder, e.g. rep2")
+    ap.add_argument("--video", action="store_true", help="also record the browser as video (for the demo)")
     ap.add_argument("--only", default="", help="comma separated scenario ids")
     args = ap.parse_args()
 
@@ -94,11 +117,14 @@ def main() -> None:
     from agent.baseline import run_baseline
     from agent.vlm import MODEL_ID, VisionModel
 
-    scenarios = track_suite() if args.suite == "track" else extended_suite()
+    scenarios = {"track": track_suite, "extended": extended_suite, "unseen": unseen_suite,
+                 "trap": trap_suite}[args.suite]()
     if args.only:
         keep = set(args.only.split(","))
         scenarios = [s for s in scenarios if s["id"] in keep]
-    out_root = ROOT / "results" / f"{args.agent}-{args.suite}"
+    name = args.agent if args.variant == "full" else f"{args.agent}-{args.variant}"
+    name = f"{name}-{args.suite}" + (f"-{args.tag}" if args.tag else "")
+    out_root = ROOT / "results" / name
     out_root.mkdir(parents=True, exist_ok=True)
 
     t_load = time.time()
@@ -109,21 +135,34 @@ def main() -> None:
     rows = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": 1280, "height": 800})
         for sc in scenarios:
             d = out_root / sc["id"]
             d.mkdir(parents=True, exist_ok=True)
-            for old in d.glob("*.png"):
+            for old in list(d.glob("*.png")) + list(d.glob("*.webm")):
                 old.unlink()
+            vw, vh = sc.get("viewport", [1280, 800])
+            ctx = browser.new_context(viewport={"width": vw, "height": vh},
+                                      record_video_dir=str(d) if args.video else None,
+                                      record_video_size={"width": vw, "height": vh} if args.video else None)
+            page = ctx.new_page()
             urllib.request.urlopen(urllib.request.Request(
-                f"{base}/admin/reset?layout={sc['layout']}&case={sc['case']}", data=b"{}", method="POST"))
+                f"{base}/admin/reset?layout={sc['layout']}&case={sc['case']}&theme={sc.get('theme', 'light')}",
+                data=b"{}", method="POST"))
             page.goto(base + "/")
             page.wait_for_load_state("load")
+            # Ground truth for the report only (where the right button really is).
+            # Read by the harness from the page; the agent never sees it.
+            truth = None
+            if sc["expect"]:
+                bb = page.locator(f"button[onclick=\"ask('{sc['expect']['row']}')\"]").bounding_box()
+                truth = {"target_button": [round(bb["x"]), round(bb["y"]), round(bb["x"] + bb["width"]),
+                                           round(bb["y"] + bb["height"])], "screen": [vw, vh]}
+            (d / "truth.json").write_text(json.dumps(truth, indent=2))
             screen = PlaywrightScreen(page)
             task = Task(**sc["task"])
             n0 = len(model.calls)
             if args.agent == "visionpsy":
-                outcome = Agent(model, out_dir=d).run(task, screen)
+                outcome = Agent(model, out_dir=d, variant=args.variant).run(task, screen)
             else:
                 outcome = run_baseline(model, task, screen)
                 page.screenshot(path=str(d / "after.png"))
@@ -140,13 +179,14 @@ def main() -> None:
                    "model_calls": len(model.calls) - n0}
             rows.append(row)
             print(json.dumps(row), flush=True)
+            ctx.close()
         browser.close()
     srv.shutdown()
 
     import torch
     import transformers
     summary = {
-        "agent": args.agent, "suite": args.suite, "model": MODEL_ID, "model_revision": model_revision(),
+        "agent": args.agent, "variant": args.variant, "suite": args.suite, "tag": args.tag, "model": MODEL_ID, "model_revision": model_revision(),
         "device": model.device, "machine": f"{platform.system()} {platform.machine()}",
         "python": platform.python_version(), "torch": torch.__version__, "transformers": transformers.__version__,
         "model_load_seconds": load_s, "runs": rows,

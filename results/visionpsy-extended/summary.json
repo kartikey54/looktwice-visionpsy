@@ -1,6 +1,8 @@
 {
   "agent": "visionpsy",
+  "variant": "full",
   "suite": "extended",
+  "tag": "",
   "model": "qvac/VisionPsy2-850M",
   "model_revision": "f394118eec4441c9a3f3e282402778f550ca8241",
   "device": "mps",
@@ -8,7 +10,7 @@
   "python": "3.12.16",
   "torch": "2.16.0",
   "transformers": "5.27.1",
-  "model_load_seconds": 7.1,
+  "model_load_seconds": 6.6,
   "runs": [
     {
       "id": "original-r1",
@@ -19,8 +21,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 64.04,
-      "model_calls": 9
+      "seconds": 48.3,
+      "model_calls": 11
     },
     {
       "id": "original-r2",
@@ -31,8 +33,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 52.45,
-      "model_calls": 9
+      "seconds": 45.74,
+      "model_calls": 11
     },
     {
       "id": "original-r3",
@@ -43,8 +45,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 43.25,
-      "model_calls": 9
+      "seconds": 48.24,
+      "model_calls": 11
     },
     {
       "id": "original-r4",
@@ -55,8 +57,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 41.08,
-      "model_calls": 9
+      "seconds": 51.46,
+      "model_calls": 11
     },
     {
       "id": "original-r5",
@@ -67,8 +69,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 41.17,
-      "model_calls": 9
+      "seconds": 50.44,
+      "model_calls": 11
     },
     {
       "id": "original-r6",
@@ -79,8 +81,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 57.1,
-      "model_calls": 9
+      "seconds": 46.78,
+      "model_calls": 11
     },
     {
       "id": "original-stop-missing",
@@ -91,7 +93,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 46.13,
+      "seconds": 29.0,
       "model_calls": 7
     },
     {
@@ -103,7 +105,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 48.1,
+      "seconds": 37.88,
       "model_calls": 9
     },
     {
@@ -115,8 +117,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 42.83,
-      "model_calls": 9
+      "seconds": 46.77,
+      "model_calls": 11
     },
     {
       "id": "mirrored-r2",
@@ -127,8 +129,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 42.05,
-      "model_calls": 9
+      "seconds": 47.4,
+      "model_calls": 11
     },
     {
       "id": "mirrored-r3",
@@ -139,8 +141,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 41.01,
-      "model_calls": 9
+      "seconds": 46.56,
+      "model_calls": 11
     },
     {
       "id": "mirrored-r4",
@@ -151,8 +153,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 42.39,
-      "model_calls": 9
+      "seconds": 45.99,
+      "model_calls": 11
     },
     {
       "id": "mirrored-r5",
@@ -163,8 +165,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 43.3,
-      "model_calls": 9
+      "seconds": 49.56,
+      "model_calls": 11
     },
     {
       "id": "mirrored-r6",
@@ -175,8 +177,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 44.86,
-      "model_calls": 9
+      "seconds": 49.54,
+      "model_calls": 11
     },
     {
       "id": "mirrored-stop-missing",
@@ -187,7 +189,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 35.48,
+      "seconds": 34.18,
       "model_calls": 7
     },
     {
@@ -199,7 +201,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 44.61,
+      "seconds": 40.17,
       "model_calls": 9
     },
     {
@@ -211,8 +213,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 48.93,
-      "model_calls": 9
+      "seconds": 52.87,
+      "model_calls": 11
     },
     {
       "id": "rearranged-r2",
@@ -223,8 +225,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 47.38,
-      "model_calls": 9
+      "seconds": 54.6,
+      "model_calls": 11
     },
     {
       "id": "rearranged-r3",
@@ -235,8 +237,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 47.17,
-      "model_calls": 9
+      "seconds": 56.87,
+      "model_calls": 11
     },
     {
       "id": "rearranged-r4",
@@ -247,7 +249,7 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 44.3,
+      "seconds": 44.15,
       "model_calls": 8
     },
     {
@@ -259,8 +261,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 48.9,
-      "model_calls": 9
+      "seconds": 59.03,
+      "model_calls": 11
     },
     {
       "id": "rearranged-r6",
@@ -271,8 +273,8 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 47.48,
-      "model_calls": 9
+      "seconds": 56.94,
+      "model_calls": 11
     },
     {
       "id": "rearranged-stop-missing",
@@ -283,7 +285,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 37.31,
+      "seconds": 42.94,
       "model_calls": 7
     },
     {
@@ -295,7 +297,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 49.68,
+      "seconds": 49.0,
       "model_calls": 9
     }
   ],

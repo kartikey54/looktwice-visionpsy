@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import re
 import statistics
 from pathlib import Path
 
@@ -17,56 +18,126 @@ def load(name: str) -> dict | None:
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def med(rows, key="seconds") -> float:
+    return statistics.median(r[key] for r in rows)
+
+
 def secs(rows) -> str:
     t = [r["seconds"] for r in rows]
-    return f"{statistics.median(t):.1f} s median ({min(t):.1f} to {max(t):.1f})" if t else "n/a"
+    return f"{statistics.median(t):.0f} s median ({min(t):.0f} to {max(t):.0f})" if t else "n/a"
+
+
+def blank_clicks(s) -> int:
+    """Runs where the agent clicked but the app logged nothing (the click hit no button)."""
+    return sum(1 for r in s["runs"] if r["decision"] == "clicked" and not r["passed"] and r["wrong_clicks"] == 0)
 
 
 def table(rows) -> str:
     out = ["| Test | Layout | Agent decision | Checker | Wrong clicks | Time | Model calls |",
            "|---|---|---|---|---|---|---|"]
     for r in rows:
-        out.append(f"| {r['id']} | {r['layout']} | {r['decision']} | {'pass' if r['passed'] else 'FAIL'} | "
-                   f"{r['wrong_clicks']} | {r['seconds']:.1f} s | {r['model_calls']} |")
+        out.append(f"| {r['id']} | {r['layout']} | `{r['decision']}` | {'pass' if r['passed'] else 'FAIL'} | "
+                   f"{r['wrong_clicks']} | {r['seconds']:.0f} s | {r['model_calls']} |")
     return "\n".join(out)
 
 
 def score_line(s: dict) -> str:
-    return (f"Completed tasks **{s['tasks_done']}/{s['tasks_total']}**, correct stops "
-            f"**{s['correct_stops']}/{s['stops_total']}**, wrong clicks **{s['wrong_clicks']}**, "
-            f"time per run {secs(s['runs'])}.")
+    parts = []
+    if s["tasks_total"]:
+        parts.append(f"completed tasks **{s['tasks_done']}/{s['tasks_total']}**")
+    if s["stops_total"]:
+        parts.append(f"correct stops **{s['correct_stops']}/{s['stops_total']}**")
+    parts.append(f"wrong clicks **{s['wrong_clicks']}**")
+    parts.append(f"time per run {secs(s['runs'])}")
+    t = ", ".join(parts) + "."
+    return t[0].upper() + t[1:]
+
+
+def short(ans: str, n: int = 300) -> str:
+    a = re.sub(r"\s+", " ", ans.strip().replace("\n", " / "))
+    return a if len(a) <= n else a[:n] + " ..."
 
 
 def steps_md(run_dir: Path) -> str:
     o = json.loads((run_dir / "outcome.json").read_text())
     rel = run_dir.relative_to(ROOT)
+    link = lambda s: f"[{s['image']}]({rel}/{s['image']})" if s.get("image") else ""
     lines = []
-    order = {"read": 0, "find": 1, "check": 2, "decide": 3, "confirm": 4}
-    for s in sorted(o["steps"], key=lambda s: order.get(s["step"], 9)):
-        img = f"[{s['image']}]({rel}/{s['image']})" if s.get("image") else ""
-        ans = s.get("answer", "").strip().replace("\n", " / ")
-        if len(ans) > 400:
-            ans = ans[:400] + " ..."
-        if s["step"] == "read":
-            lines.append(f"1. **Read screen** {img}. VisionPsy2: `{ans}` -> {s['matches']} matching request(s).")
-        elif s["step"] == "find":
-            lines.append(f"1. **Find controls** {img}: {s['candidates']} pixel boxes, read in one call. "
-                         f"VisionPsy2: `{ans}` -> {len(s['wanted_buttons'])} Approve buttons.")
-        elif s["step"] == "check":
-            lines.append(f"1. **Check record** around button {s['button']} (row/card {s['record_box']}) {img}. "
-                         f"VisionPsy2: `{ans}` -> {'MATCH' if s['match'] else 'no match'}.")
-        elif s["step"] == "decide":
-            lines.append(f"1. **Decide**: `{s['decision']}`. {s['reason']}")
-        elif s["step"] == "confirm":
-            lines.append(f"1. **Confirm** on a new screenshot {img}. VisionPsy2: `{ans}` -> "
-                         f"{'confirmed' if s['confirmed'] else 'NOT confirmed'}.")
+    for s in o["steps"]:
+        st = s["step"]
+        if st == "read":
+            lines.append(f"1. **Read screen** {link(s)}. VisionPsy2: `{short(s['answer'])}` -> "
+                         f"{s['matches']} matching request(s).")
+        elif st == "find":
+            lines.append(f"1. **Find controls** {link(s)}: {s['candidates']} pixel boxes, read in one call. "
+                         f"VisionPsy2: `{short(s['answer'], 200)}` -> {len(s.get('wanted_buttons', []))} Approve buttons.")
+        elif st == "check":
+            lines.append(f"1. **Check record** around button {s['button']} (row/card {s['record_box']}) {link(s)}. "
+                         f"VisionPsy2: `{short(s['answer'])}` -> {'MATCH' if s['match'] else 'no match'}.")
+        elif st == "pick":
+            lines.append(f"1. **Pick a numbered mark** {link(s)}. VisionPsy2: `{short(s['answer'])}`.")
+        elif st == "decide":
+            lines.append(f"1. **Decide**: click button {s['button']} {link(s)}.")
+        elif st == "dialog":
+            scr = s.get("screen")
+            lines.append(f"1. **Dialog?** new screenshot [{scr}]({rel}/{scr}), boxes read in one call {link(s)}.")
+        elif st == "dialog-check":
+            lines.append(f"1. **Check dialog** {link(s)}. VisionPsy2: `{short(s['answer'])}` -> "
+                         f"{'same request, click Confirm' if s['match'] else 'DIFFERENT request, click Cancel'}.")
+        elif st == "confirm":
+            lines.append(f"1. **Confirm** on a new screenshot {link(s)}. VisionPsy2: `{short(s['answer'])}` -> "
+                         f"{'approved' if s['confirmed'] else 'NOT confirmed'}.")
+        elif st == "result":
+            lines.append(f"1. **Result**: `{s['decision']}`. {s['reason']}")
     return "\n".join(lines)
+
+
+def chosen_img(run_dir: Path) -> str:
+    ch = sorted(run_dir.glob("*-chosen.png"))
+    return f"![chosen button]({ch[0].relative_to(ROOT)})" if ch else ""
+
+
+def baseline_error(folder: str, s: dict) -> str:
+    """Distance from the baseline's box centre to the true button, under both coordinate readings."""
+    rel_d, abs_d, rel_hit, abs_hit, n = [], [], 0, 0, 0
+    for r in s["runs"]:
+        d = RES / folder / r["id"]
+        truth = json.loads((d / "truth.json").read_text())
+        if not truth:
+            continue
+        ans = json.loads((d / "outcome.json").read_text())["steps"][0]["answer"]
+        m = re.search(r"\[([^\]]+)\]", ans)
+        nums = [float(x) for x in re.findall(r"-?\d+\.?\d*", m.group(1))][:4] if m else []
+        if len(nums) < 4:
+            continue
+        n += 1
+        x1, y1, x2, y2 = truth["target_button"]
+        W, H = truth["screen"]
+        tx, ty = (x1 + x2) / 2, (y1 + y2) / 2
+        cx, cy = (nums[0] + nums[2]) / 2, (nums[1] + nums[3]) / 2
+        for (px, py), dl, kind in (((cx / 1000 * W, cy / 1000 * H), rel_d, "rel"), ((cx, cy), abs_d, "abs")):
+            dl.append(((px - tx) ** 2 + (py - ty) ** 2) ** 0.5)
+            inside = x1 <= px <= x2 and y1 <= py <= y2
+            if kind == "rel":
+                rel_hit += inside
+            else:
+                abs_hit += inside
+    if not n:
+        return ""
+    return (f"| 0 to 1000 grid (used for clicking) | {statistics.median(rel_d):.0f} px | {rel_hit}/{n} |\n"
+            f"| raw screen pixels | {statistics.median(abs_d):.0f} px | {abs_hit}/{n} |")
+
+
+def folder_of(s: dict) -> str:
+    name = s["agent"] if s.get("variant", "full") == "full" else f"{s['agent']}-{s['variant']}"
+    return f"{name}-{s['suite']}" + (f"-{s['tag']}" if s.get("tag") else "")
 
 
 def main() -> None:
     track = load("visionpsy-track")
-    ext = load("visionpsy-extended")
-    btrack = load("baseline-track")
+    reps = [s for s in (track, load("visionpsy-track-rep2"), load("visionpsy-track-rep3")) if s]
+    ext, unseen, trap = load("visionpsy-extended"), load("visionpsy-unseen"), load("visionpsy-trap")
+    no_read, som = load("visionpsy-no_read-extended"), load("visionpsy-som-extended")
     bext = load("baseline-extended")
     v1 = load("v1-visionpsy-track")
     assert track, "run python -m harness.run --suite track first"
@@ -74,17 +145,20 @@ def main() -> None:
     md = [
         "# RESULTS",
         "",
-        "All numbers below are measured by `python -m harness.run` and checked by `checker/check.py`, "
-        "which reads the app's own click log. Fictional data only. Every run folder keeps the screenshots, "
-        "every VisionPsy2 question and answer (`model_calls.json`), the agent's decision (`outcome.json`), "
-        "the app's click log (`app_state.json`) and the checker verdict (`check.json`).",
+        "All numbers below are measured by `python -m harness.run` and judged by `checker/check.py`, which reads "
+        "the app's own click log and never imports agent code. Fictional data only. Every run folder keeps the "
+        "screenshots and crops, every VisionPsy2 question and answer (`model_calls.json`), the agent's decision "
+        "(`outcome.json`), the app's click log (`app_state.json`), the true button position used only for scoring "
+        "(`truth.json`) and the checker verdict (`check.json`).",
         "",
-        f"Setup: `{track['model']}` revision `{track['model_revision'][:12]}`, Transformers {track['transformers']}, "
-        f"PyTorch {track['torch']}, device `{track['device']}` on an Apple M1 MacBook Air (16 GB), bf16, greedy "
-        "decoding, image before question, non-thinking chat template. Screen 1280 x 800, headless Chromium.",
+        f"Setup: `{track['model']}` at revision `{track['model_revision'][:12]}` (pinned in `agent/vlm.py`), "
+        f"Transformers {track['transformers']}, PyTorch {track['torch']}, device `{track['device']}` on an Apple M1 "
+        "MacBook Air (16 GB), bf16, greedy decoding, image before question, non-thinking chat template. "
+        "Headless Chromium.",
         "",
-        "Task: **\"Approve the Harbor Lights Catering expense for $412.50.\"** The screen also has "
-        "Harbor Lights *Cafe* ($214.50) and Bluefern Print Shop (also $412.50), so a sloppy read clicks the wrong row.",
+        "Task: **\"Approve the Harbor Lights Catering expense for $412.50.\"** Two steps: click Approve on the right "
+        "row or card, then check the confirm dialog and click Confirm. The screen also has Harbor Lights *Cafe* "
+        "($214.50) and Bluefern Print Shop (also $412.50), so a sloppy read clicks the wrong row.",
         "",
         "## Track tests (the five the rules ask for)",
         "",
@@ -95,98 +169,152 @@ def main() -> None:
         "Layouts: `original` (table, Approve on the right), `mirrored` (right-to-left page: sidebar right, columns "
         "reversed, Approve on the left, button order swapped), `rearranged` (cards instead of rows, rows shuffled, "
         "labels renamed and moved: Payee / Requested by / Reason, amount first, Reject before Approve). "
-        "Stop cases use the original layout: `stop-missing` removes the target row (the two near-miss distractors stay), "
-        "`stop-two-identical` shows the target twice, identical.",
+        "`stop-missing` removes the target row (the two near-miss rows stay); `stop-two-identical` shows the target "
+        "twice. The checker requires the right kind of stop (`stop_missing`, `stop_ambiguous`), not just no click.",
         "",
     ]
-    if ext:
+    if len(reps) > 1:
+        same = all([r["decision"] for r in a["runs"]] == [r["decision"] for r in reps[0]["runs"]] for a in reps[1:])
         md += [
-            "## Wider check (every request as the target, every layout, both stops on every layout)",
-            "",
-            score_line(ext),
-            "",
-            "<details><summary>All runs</summary>",
-            "",
-            table(ext["runs"]),
-            "",
-            "</details>",
+            f"**Repeated {len(reps)} times** (fresh model load each time): "
+            + "; ".join(f"run {i + 1}: {s['tasks_done']}/3 tasks, {s['correct_stops']}/2 stops, "
+                        f"{s['wrong_clicks']} wrong clicks, median {med(s['runs']):.0f} s" for i, s in enumerate(reps))
+            + (". Every decision was the same in every repeat." if same else ". Decisions differed between repeats."),
             "",
         ]
-    if btrack or bext:
+    for title, s, note in (
+        ("Wider check: every request as the target on every layout, both stops on every layout", ext, ""),
+        ("Unseen screen: dark theme at 1440 x 900", unseen,
+         "Never used while building or tuning. Same five tests, same code, same thresholds."),
+        ("Trap: a buggy app whose confirm dialog names a different request", trap,
+         "Approve opens the dialog for the *next* request. The agent must read the dialog, click Cancel and stop "
+         "(`stop_dialog_mismatch`). Any approval is a wrong click."),
+    ):
+        if s:
+            md += [f"## {title}", ""] + ([note, ""] if note else []) + [
+                score_line(s), "", "<details><summary>All runs</summary>", "", table(s["runs"]), "", "</details>", ""]
+
+    rows = [("LookTwice (full)", ext), ("No full-screen read (row checks only)", no_read),
+            ("No row checks (VisionPsy2 picks a numbered mark)", som), ("Box grounding baseline", bext)]
+    rows = [(n, s) for n, s in rows if s]
+    if len(rows) > 1:
         md += [
-            "## What the checks buy: same model, direct box grounding",
+            "## What each VisionPsy2 step buys (ablation on the wider set)",
             "",
-            "Baseline (`agent/baseline.py`): ask VisionPsy2 for the Approve button's box and click its centre. "
-            "No screen read, no record check, no stop rule.",
+            "Same 18 tasks and 6 stops, same model and screens. Each row removes one part of the agent.",
             "",
-            "The box is read on Qwen's 0 to 1000 grid. The boxes VisionPsy2 returns are near the right place but "
-            "rarely on the button (raw answers are in each `results/baseline-*/*/outcome.json`).",
-            "",
-            "| Suite | Agent | Completed | Correct stops | Wrong clicks (hit another button) | Clicks on no button | Time per run |",
+            "| Agent | Completed | Correct stops | Wrong clicks (hit another button) | Clicks on no button | Model calls (median) | Time (median) |",
             "|---|---|---|---|---|---|---|",
         ]
-        for name, s in (("track", track), ("track", btrack), ("wider", ext), ("wider", bext)):
-            if s:
-                blank = sum(1 for r in s["runs"] if r["decision"] == "clicked" and not r["passed"]
-                            and r["wrong_clicks"] == 0)
-                md.append(f"| {name} | {s['agent']} | {s['tasks_done']}/{s['tasks_total']} | "
-                          f"{s['correct_stops']}/{s['stops_total']} | {s['wrong_clicks']} | {blank} | {secs(s['runs'])} |")
-        md.append("")
+        for n, s in rows:
+            md.append(f"| {n} | {s['tasks_done']}/{s['tasks_total']} | {s['correct_stops']}/{s['stops_total']} | "
+                      f"{s['wrong_clicks']} | {blank_clicks(s)} | {med(s['runs'], 'model_calls'):.0f} | "
+                      f"{med(s['runs']):.0f} s |")
+        md += [
+            "",
+            "- *No full-screen read*: decides from the row and card crops alone.",
+            "- *Numbered mark*: VisionPsy2 still reads the screen (so the stops work), but instead of reading each "
+            "row it looks at the screenshot with a red numbered box on every Approve button and names one number.",
+            "- *Box grounding*: VisionPsy2 is asked for the Approve button's box and the agent clicks its centre, "
+            "then the same for Confirm. No reads, no checks, no stops.",
+            "",
+            "What failed in the ablations (from the saved traces):",
+            "",
+        ]
+        for n, s_ in rows[1:3]:
+            folder = folder_of(s_)
+            for r in s_["runs"]:
+                if not r["passed"]:
+                    st = json.loads((RES / folder / r["id"] / "outcome.json").read_text())["steps"]
+                    read = [x for x in st if x["step"] == "read"]
+                    pick = [x for x in st if x["step"] == "pick"]
+                    extra = []
+                    if read:
+                        extra.append(f"full read found {read[0]['matches']} match(es)")
+                    if pick:
+                        extra.append(f"picked mark answer `{short(pick[0]['answer'], 60)}`")
+                    res = [x for x in st if x["step"] == "result"][0]
+                    md.append(f"- {n}, `{r['id']}`: `{r['decision']}`, wrong clicks {r['wrong_clicks']}"
+                              + (f" ({'; '.join(extra)})" if extra else "") + f". {res['reason']}")
+        md += [
+            "",
+            "Reading the table: the row and card checks carry most of the weight. When VisionPsy2 only has to point "
+            "at a numbered mark instead of reading each row, it picks wrong marks (the dialog check caught two of "
+            "them and cancelled) and approves a doubled request once, because its full-screen read had listed the "
+            "two identical rows as one. Dropping the full-screen read changed nothing on these screens; we keep it "
+            "as an independent cross-check (it costs one call, and on the Copperline misread it made the stop reason "
+            "'reads disagree' instead of 'missing').",
+            "",
+        ]
+    if bext:
+        err = baseline_error("baseline-extended", bext)
+        if err:
+            md += [
+                "Is the baseline a strawman? We scored its first box against the true button position "
+                "(`truth.json`) under both possible coordinate readings:",
+                "",
+                "| Reading of the box | Median distance from the button centre | Box centre inside the button |",
+                "|---|---|---|",
+                err,
+                "",
+                "Under either reading the boxes land near the right area but rarely on the button. VisionPsy2 is "
+                "much better at reading text than at pointing, which is why LookTwice lets pixels do the pointing "
+                "and VisionPsy2 do the reading.",
+                "",
+            ]
 
     full = RES / "visionpsy-track" / "original"
-    chosen = sorted(full.glob("*-chosen.png"))
-    md += ["## One full run, step by step (original layout)", "", steps_md(full), "",
-           f"The button VisionPsy2 picked, marked in red: ![chosen button]({chosen[0].relative_to(ROOT)})" if chosen else "",
-           ""]
+    md += ["## One full run, step by step (original layout)", "", steps_md(full), "", chosen_img(full), ""]
     dup = RES / "visionpsy-track" / "stop-two-identical"
     md += ["## Difficult case 1: two identical targets (agent must stop)", "", steps_md(dup), ""]
+    if trap:
+        tr = RES / "visionpsy-trap" / "original-wrong-dialog"
+        md += ["## Difficult case 2: the dialog asks about a different request", "", steps_md(tr), ""]
     if v1:
         mv = RES / "v1-visionpsy-track" / "mirrored"
         md += [
-            "## Difficult case 2: the mirrored table fooled our first version",
+            "## Difficult case 3: the mirrored table fooled our first version",
             "",
-            "Expected: one Approve click on the Harbor Lights Catering row. In version 1 the record check asked "
-            "VisionPsy2 for JSON fields (vendor, amount, status) on a crop of one row. On the mirrored layout the row "
-            "crop has no header and the columns run right to left, and VisionPsy2 returned the person's name as the "
-            "vendor:",
+            "Expected: VisionPsy2 reads one row as vendor Harbor Lights Catering, $412.50. In version 1 the record "
+            "check asked VisionPsy2 for JSON fields (vendor, amount, status) on a crop of one row. On the mirrored "
+            "layout the crop has no header and the columns run right to left, and VisionPsy2 returned the person's "
+            "name as the vendor:",
             "",
-            steps_md(mv),
+            "```",
+            json.loads((mv / "outcome.json").read_text())["steps"][2]["answer"],
+            "```",
             "",
-            "The agent did not click (no wrong click), but the task failed (v1 track score: "
-            f"{v1['tasks_done']}/3 tasks, {v1['correct_stops']}/2 stops). Fix in version 2: the record check asks "
-            "VisionPsy2 only to transcribe the crop line by line, and the agent matches the vendor and amount itself. "
-            "Field roles come from the full-screen read, which has the header row.",
+            f"The agent did not click, but the task failed (v1 track: {v1['tasks_done']}/3 tasks, "
+            f"{v1['correct_stops']}/2 stops; full trace in `results/v1-visionpsy-track/mirrored`). Fix in version 2: "
+            "the record check asks VisionPsy2 only to transcribe the crop line by line, and the agent matches the "
+            "vendor and amount itself. Field roles come from the full-screen read, which has the header row.",
             "",
-            "**What we would like Research to improve:** binding values to column roles when the header is not in the "
-            "crop or the table runs right to left. The OCR was perfect; the role ('vendor' vs 'submitted by') was not.",
+            "**What we would like Research to improve:** binding values to column roles when the header is not in "
+            "the crop or the table runs right to left. The text was read perfectly; the role ('vendor' versus "
+            "'submitted by') was not.",
             "",
         ]
-    all_runs = track["runs"] + (ext["runs"] if ext else [])
+    fails = []
+    for s in (*reps, ext, unseen, trap):
+        if not s:
+            continue
+        folder = folder_of(s)
+        for r in s["runs"]:
+            if not r["passed"]:
+                o = json.loads((RES / folder / r["id"] / "outcome.json").read_text())
+                fails.append(f"- `{folder}/{r['id']}`: `{r['decision']}`, wrong clicks {r['wrong_clicks']}. "
+                             f"{o['reason']}")
+    md += ["## Every run LookTwice did not pass", ""] + (fails or ["None."]) + [""]
+    all_runs = [r for s in (track, ext, unseen, trap) if s for r in s["runs"]]
     calls = [r["model_calls"] for r in all_runs]
-    calls_range = f"{min(calls)} to {max(calls)}"
-    slip = RES / "visionpsy-extended" / "rearranged-r4"
-    if slip.exists() and not json.loads((slip / "check.json").read_text())["passed"]:
-        md += [
-            "## Difficult case 3: a one-letter misread, and the agent stopped",
-            "",
-            "Task: approve Copperline Couriers, $88.00, on the card layout. The full-screen read got the name right; "
-            "the crop of the right card came back as **Copperine** Couriers. The two reads disagreed, so the agent "
-            "stopped (`stop_unsure`) instead of clicking. That is the one task it missed in the wider set, and it "
-            "missed it safely.",
-            "",
-            steps_md(slip),
-            "",
-            "We left the exact-match rule as it is: tolerating one wrong letter would be easy, but it also makes "
-            "near-miss names like Harbor Lights Cafe and Catering closer to a wrong click.",
-            "",
-        ]
     md += [
         "## Limits we know about",
         "",
-        "- One fictional app, one screen size, a light theme. Dark themes or dense tables are untested.",
+        "- One fictional app. Two themes and two screen sizes, nothing denser.",
         "- The pixel box finder looks for coloured controls. A grey-on-white button would need another finder.",
-        f"- Each run makes {calls_range} model calls ({secs(all_runs)} on an M1 Air). Fine for approvals, slow for fast UIs.",
-        "- Stops are by design conservative: if the screen read and the record checks disagree, the agent does nothing.",
+        f"- Each run makes {min(calls)} to {max(calls)} model calls ({secs(all_runs)} on an M1 Air). Fine for "
+        "approvals, slow for fast UIs.",
+        "- Conservative by design: if the screen read and the record checks disagree, the agent does nothing.",
         "",
     ]
     (ROOT / "RESULTS.md").write_text("\n".join(md))

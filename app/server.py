@@ -24,7 +24,7 @@ BASE_ROWS = [
 ]
 
 LAYOUTS = ("original", "mirrored", "rearranged")
-CASES = ("normal", "missing", "duplicate")
+CASES = ("normal", "missing", "duplicate", "wrongdialog")
 
 
 def rows_for(case: str, layout: str) -> list[tuple]:
@@ -65,6 +65,30 @@ button { font-size: 14px; padding: 7px 14px; border-radius: 6px; border: 1px sol
 .card .big { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
 .card .k { font-size: 11px; text-transform: uppercase; color: #8a91a5; margin-top: 8px; }
 .card .v { font-size: 15px; }
+.modal-bg { position: fixed; inset: 0; background: rgba(15, 20, 30, 0.55); display: none; align-items: center; justify-content: center; }
+.modal { background: #fff; border-radius: 12px; padding: 26px 30px; width: 460px; border: 1px solid #d5d9e2; }
+.modal h3 { margin: 0 0 10px; font-size: 19px; }
+.modal p { margin: 0 0 22px; font-size: 16px; color: #333a4a; }
+.modal .row { display: flex; gap: 10px; justify-content: flex-end; }
+.cancel { background: #fff; color: #1f5fbf; border-color: #a9c1ea; }
+"""
+
+DARK_CSS = """
+body { background: #15181e; color: #e6e8ee; }
+.side { background: #0b0e14; }
+.sub { color: #9aa3b5; }
+table { background: #1e232c; }
+th { background: #252b35; color: #9aa3b5; }
+td { border-top-color: #2f3540; }
+.status { color: #d7b33a; }
+.status.done { color: #4cc26e; }
+.status.no { color: #ff7a72; }
+.rej { background: transparent; color: #ff7a72; border-color: #7a3a3a; }
+.card { background: #1e232c; border-color: #2f3540; }
+.card .k { color: #8a93a8; }
+.modal { background: #232935; border-color: #3a4150; }
+.modal p { color: #d0d5df; }
+.cancel { background: transparent; color: #7fb0ff; border-color: #3d5d91; }
 """
 
 
@@ -72,7 +96,7 @@ def esc(s: str) -> str:
     return html.escape(s)
 
 
-def render(layout: str, case: str, decided: dict[str, str]) -> str:
+def render(layout: str, case: str, decided: dict[str, str], theme: str = "light") -> str:
     rows = rows_for(case, layout)
 
     def status(rid: str) -> str:
@@ -85,7 +109,7 @@ def render(layout: str, case: str, decided: dict[str, str]) -> str:
 
     def buttons(rid: str, reverse: bool = False) -> str:
         b = [
-            f'<button class="ok" onclick="act(\'{rid}\',\'approve\')">Approve</button>',
+            f'<button class="ok" onclick="ask(\'{rid}\')">Approve</button>',
             f'<button class="rej" onclick="act(\'{rid}\',\'reject\')">Reject</button>',
         ]
         if reverse:
@@ -121,13 +145,32 @@ def render(layout: str, case: str, decided: dict[str, str]) -> str:
         content = '<div class="grid">' + "".join(cards) + "</div>"
 
     direction = "rtl" if layout == "mirrored" else "ltr"
+    if case == "wrongdialog":
+        # A buggy app: each Approve opens the dialog for the NEXT request.
+        rows_js = json.dumps({r[0]: [rows[(i + 1) % len(rows)][1], rows[(i + 1) % len(rows)][4]]
+                              for i, r in enumerate(rows)})
+    else:
+        rows_js = json.dumps({r[0]: [r[1], r[4]] for r in rows})
     return f"""<!doctype html><html dir="{direction}"><head><meta charset="utf-8">
-<title>Larkspur Studio expenses</title><style>{CSS}</style></head><body>
+<title>Larkspur Studio expenses</title><style>{CSS}{DARK_CSS if theme == "dark" else ""}</style></head><body>
 <div class="shell"><div class="side"><h2>Larkspur Studio</h2><div>Dashboard</div><div>Expenses</div>
 <div>Projects</div><div>Settings</div></div><div class="main">
-<h1>Expense approvals</h1><div class="sub">Pending requests for this week. Fictional demo data.</div>
+<h1>Expense approvals</h1><div class="sub"><bdi>Pending requests for this week. Fictional demo data.</bdi></div>
 {content}</div></div>
+<div class="modal-bg" id="mb"><div class="modal"><h3>Confirm approval</h3><p id="mt"></p>
+<div class="row"><button class="cancel" onclick="closeAsk()">Cancel</button>
+<button class="ok" onclick="confirmAsk()">Confirm</button></div></div></div>
 <script>
+const ROWS = {rows_js};
+let pending = null;
+function ask(id) {{
+  pending = id;
+  const r = ROWS[id];
+  document.getElementById('mt').textContent = 'Approve $' + r[1] + ' to ' + r[0] + '?';
+  document.getElementById('mb').style.display = 'flex';
+}}
+function closeAsk() {{ pending = null; document.getElementById('mb').style.display = 'none'; }}
+function confirmAsk() {{ const id = pending; closeAsk(); act(id, 'approve'); }}
 async function act(id, kind) {{
   await fetch('/api/act', {{method: 'POST', headers: {{'Content-Type': 'application/json'}},
     body: JSON.stringify({{row: id, action: kind}})}});
@@ -141,11 +184,12 @@ class AppState:
         self.lock = threading.Lock()
         self.layout = "original"
         self.case = "normal"
+        self.theme = "light"
         self.events: list[dict] = []
 
-    def reset(self, layout: str, case: str) -> None:
+    def reset(self, layout: str, case: str, theme: str = "light") -> None:
         with self.lock:
-            self.layout, self.case, self.events = layout, case, []
+            self.layout, self.case, self.theme, self.events = layout, case, theme, []
 
     def decided(self) -> dict[str, str]:
         with self.lock:
@@ -167,12 +211,13 @@ def make_handler(state: AppState):
         def do_GET(self):
             u = urlparse(self.path)
             if u.path == "/":
-                page = render(state.layout, state.case, state.decided())
+                page = render(state.layout, state.case, state.decided(), state.theme)
                 self._send(200, page.encode(), "text/html; charset=utf-8")
             elif u.path == "/admin/state":
                 # Read by the checker only. The agent has no HTTP access.
                 with state.lock:
-                    body = {"layout": state.layout, "case": state.case, "events": list(state.events)}
+                    body = {"layout": state.layout, "case": state.case, "theme": state.theme,
+                            "events": list(state.events)}
                 self._send(200, json.dumps(body).encode(), "application/json")
             else:
                 self._send(404, b"not found", "text/plain")
@@ -187,7 +232,8 @@ def make_handler(state: AppState):
                 self._send(200, b"{}", "application/json")
             elif u.path == "/admin/reset":
                 q = parse_qs(u.query)
-                state.reset(q.get("layout", ["original"])[0], q.get("case", ["normal"])[0])
+                state.reset(q.get("layout", ["original"])[0], q.get("case", ["normal"])[0],
+                            q.get("theme", ["light"])[0])
                 self._send(200, b"{}", "application/json")
             else:
                 self._send(404, b"not found", "text/plain")

@@ -3,7 +3,7 @@
   "reason": "No 'Harbor Lights Catering' request for $412.50 on screen. Nothing clicked.",
   "click": null,
   "confirmed": null,
-  "seconds": 35.48,
+  "seconds": 34.18,
   "steps": [
     {
       "step": "read",
@@ -35,9 +35,31 @@
     },
     {
       "step": "find",
-      "image": "02-candidates.png",
+      "image": "02-find-candidates.png",
       "answer": "1: Larkspur Studio\n2: Dashboard\n3: Expenses\n4: Projects\n5: Approve\n6: Reject\n7: Pending\n8: Settings\n9: Approve\n10: Reject\n11: Pending\n12: Approve\n13: Reject\n14: Pending\n15: Approve\n16: Reject\n17: Pending\n18: Approve\n19: Reject\n20: Pending",
       "candidates": 20,
+      "labels": {
+        "1": "Larkspur Studio",
+        "2": "Dashboard",
+        "3": "Expenses",
+        "4": "Projects",
+        "5": "Approve",
+        "6": "Reject",
+        "7": "Pending",
+        "8": "Settings",
+        "9": "Approve",
+        "10": "Reject",
+        "11": "Pending",
+        "12": "Approve",
+        "13": "Reject",
+        "14": "Pending",
+        "15": "Approve",
+        "16": "Reject",
+        "17": "Pending",
+        "18": "Approve",
+        "19": "Reject",
+        "20": "Pending"
+      },
       "wanted_buttons": [
         [
           104,
@@ -162,7 +184,7 @@
       "match": false
     },
     {
-      "step": "decide",
+      "step": "result",
       "decision": "stop_missing",
       "reason": "No 'Harbor Lights Catering' request for $412.50 on screen. Nothing clicked."
     }

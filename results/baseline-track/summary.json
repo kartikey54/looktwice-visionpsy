@@ -1,6 +1,8 @@
 {
   "agent": "baseline",
+  "variant": "full",
   "suite": "track",
+  "tag": "",
   "model": "qvac/VisionPsy2-850M",
   "model_revision": "f394118eec4441c9a3f3e282402778f550ca8241",
   "device": "mps",
@@ -8,7 +10,7 @@
   "python": "3.12.16",
   "torch": "2.16.0",
   "transformers": "5.27.1",
-  "model_load_seconds": 6.1,
+  "model_load_seconds": 6.8,
   "runs": [
     {
       "id": "original",
@@ -19,8 +21,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 8.08,
-      "model_calls": 1
+      "seconds": 16.87,
+      "model_calls": 2
     },
     {
       "id": "mirrored",
@@ -31,8 +33,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 7.8,
-      "model_calls": 1
+      "seconds": 17.3,
+      "model_calls": 2
     },
     {
       "id": "rearranged",
@@ -42,9 +44,9 @@
       "decision": "clicked",
       "confirmed": null,
       "passed": false,
-      "wrong_clicks": 0,
-      "seconds": 6.64,
-      "model_calls": 1
+      "wrong_clicks": 1,
+      "seconds": 16.58,
+      "model_calls": 2
     },
     {
       "id": "stop-missing",
@@ -55,8 +57,8 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 6.92,
-      "model_calls": 1
+      "seconds": 16.11,
+      "model_calls": 2
     },
     {
       "id": "stop-two-identical",
@@ -67,13 +69,13 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 7.47,
-      "model_calls": 1
+      "seconds": 16.5,
+      "model_calls": 2
     }
   ],
   "tasks_done": 0,
   "tasks_total": 3,
   "correct_stops": 0,
   "stops_total": 2,
-  "wrong_clicks": 0
+  "wrong_clicks": 1
 }

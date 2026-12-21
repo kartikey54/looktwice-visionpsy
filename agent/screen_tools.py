@@ -124,7 +124,7 @@ def mark(img: Image.Image, box: Box, grow: int = 6) -> Image.Image:
     return out
 
 
-def container_of(img: Image.Image, box: Box, span: int = 120, thresh: float = 0.9, diff: int = 6) -> Box:
+def container_of(img: Image.Image, box: Box, pad: int = 12, thresh: float = 0.9, diff: int = 6) -> Box:
     """Grow from a control to the nearest enclosing lines (table row or card).
 
     A 'line' is a pixel row (or column) where the brightness changes along
@@ -134,7 +134,9 @@ def container_of(img: Image.Image, box: Box, span: int = 120, thresh: float = 0.
     g = np.asarray(img.convert("L")).astype(np.int16)
     h, w = g.shape
     cx, cy = box.center
-    xa, xb = max(cx - span, 1), min(cx + span, w - 1)
+    # test lines only over the control's own width (plus a little): any border
+    # that encloses the control must cross at least that span
+    xa, xb = max(box.x1 - pad, 1), min(box.x2 + pad, w - 1)
 
     def hline(y: int) -> bool:
         return np.mean(np.abs(g[y, xa:xb] - g[y - 1, xa:xb]) > diff) > thresh

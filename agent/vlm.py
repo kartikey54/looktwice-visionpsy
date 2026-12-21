@@ -10,6 +10,8 @@ import time
 from dataclasses import dataclass, field
 
 MODEL_ID = os.environ.get("VISIONPSY_MODEL", "qvac/VisionPsy2-850M")
+# Pinned Hugging Face commit, so results can be repeated with the exact weights.
+REVISION = os.environ.get("VISIONPSY_REVISION", "f394118eec4441c9a3f3e282402778f550ca8241")
 
 
 @dataclass
@@ -39,9 +41,9 @@ class VisionModel:
                 self.device = "cpu"
         dtype = torch.float32 if self.device == "cpu" else torch.bfloat16
         self._torch = torch
-        self.processor = AutoProcessor.from_pretrained(MODEL_ID)
+        self.processor = AutoProcessor.from_pretrained(MODEL_ID, revision=REVISION)
         self.model = (
-            AutoModelForImageTextToText.from_pretrained(MODEL_ID, dtype=dtype).to(self.device).eval()
+            AutoModelForImageTextToText.from_pretrained(MODEL_ID, revision=REVISION, dtype=dtype).to(self.device).eval()
         )
 
     def ask(self, image, question: str, purpose: str, max_new_tokens: int = 200, image_name: str = "") -> str:
