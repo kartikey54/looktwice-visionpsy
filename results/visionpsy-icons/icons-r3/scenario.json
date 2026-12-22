@@ -1,0 +1,14 @@
+{
+  "id": "icons-r3",
+  "layout": "icons",
+  "case": "normal",
+  "task": {
+    "button": "Approve",
+    "vendor": "Bluefern Print Shop",
+    "amount": "412.50"
+  },
+  "expect": {
+    "row": "r3",
+    "action": "approve"
+  }
+}

@@ -80,6 +80,13 @@ def test_checker():
     assert not check(typed, {"events": []}, {"decision": "stop_unsure"})["passed"]
     assert not check(stop_sc, {"events": []}, {"decision": "clicked"})["passed"]
     assert check(stop_sc, wrong, {"decision": "stop_missing"})["wrong_clicks"] == 1
+    # an Approve pressed on the wrong row is a wrong click even if the dialog is cancelled
+    opened = {"events": [{"row": "r3", "action": "open"}, {"row": "r1", "action": "open"},
+                         {"row": "r1", "action": "approve"}]}
+    r = check(task_sc, opened, {"decision": "clicked"})
+    assert not r["passed"] and r["wrong_clicks"] == 1
+    trap = {"expect": None, "expect_stop": "stop_dialog_mismatch", "target_row": "r1"}
+    assert check(trap, {"events": [{"row": "r1", "action": "open"}]}, {"decision": "stop_dialog_mismatch"})["passed"]
 
 
 class FakeScreen:

@@ -1,7 +1,12 @@
 {
   "kind": "task",
   "passed": false,
-  "wrong_clicks": 0,
+  "wrong_clicks": 1,
   "agent_confirmed": null,
-  "events": []
+  "events": [
+    {
+      "row": "r5",
+      "action": "open"
+    }
+  ]
 }

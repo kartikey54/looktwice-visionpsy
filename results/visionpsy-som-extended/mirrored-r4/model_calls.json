@@ -3,21 +3,21 @@
     "purpose": "read screen",
     "question": "List every expense request on this screen as JSON lines with keys vendor and amount. Include every request, even repeated ones.",
     "answer": "{\n    \"vendor\": \"Harbor Lights Catering\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n,\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Tidewater Rentals\",\n    \"amount\": \"305.75\"\n}",
-    "seconds": 16.74,
+    "seconds": 11.99,
     "image": "01-screen.png"
   },
   {
     "purpose": "label candidates (find)",
     "question": "Each numbered line shows one small piece of a screen. Read the text in each piece. Answer one line per number, like \"1: text\".",
     "answer": "1: Larkspur Studio\n2: Dashboard\n3: Expenses\n4: Projects\n5: Approve\n6: Reject\n7: Pending\n8: Settings\n9: Approve\n10: Reject\n11: Pending\n12: Approve\n13: Reject\n14: Pending\n15: Approve\n16: Reject\n17: Pending\n18: Approve\n19: Reject\n20: Pending\n21: Approve\n22: Reject\n23: Pending",
-    "seconds": 8.93,
+    "seconds": 6.12,
     "image": "02-find-candidates.png"
   },
   {
     "purpose": "pick mark",
     "question": "Red boxes with numbers mark buttons on this screen. Which number is the Approve button for the Copperline Couriers expense of $88.00? Answer with the number only, or 0 if there is none.",
     "answer": "We are given a table of expense approvals, and",
-    "seconds": 7.91,
+    "seconds": 4.65,
     "image": "03-marks.png"
   }
 ]

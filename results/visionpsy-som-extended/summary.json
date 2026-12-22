@@ -10,7 +10,7 @@
   "python": "3.12.16",
   "torch": "2.16.0",
   "transformers": "5.27.1",
-  "model_load_seconds": 7.2,
+  "model_load_seconds": 6.6,
   "runs": [
     {
       "id": "original-r1",
@@ -21,7 +21,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 43.06,
+      "seconds": 32.19,
       "model_calls": 6
     },
     {
@@ -33,7 +33,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 42.82,
+      "seconds": 30.49,
       "model_calls": 6
     },
     {
@@ -44,8 +44,8 @@
       "decision": "stop_dialog_mismatch",
       "confirmed": null,
       "passed": false,
-      "wrong_clicks": 0,
-      "seconds": 45.33,
+      "wrong_clicks": 1,
+      "seconds": 29.46,
       "model_calls": 5
     },
     {
@@ -56,8 +56,8 @@
       "decision": "stop_dialog_mismatch",
       "confirmed": null,
       "passed": false,
-      "wrong_clicks": 0,
-      "seconds": 41.98,
+      "wrong_clicks": 1,
+      "seconds": 30.06,
       "model_calls": 5
     },
     {
@@ -69,7 +69,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 46.76,
+      "seconds": 32.64,
       "model_calls": 6
     },
     {
@@ -81,7 +81,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 45.2,
+      "seconds": 33.28,
       "model_calls": 6
     },
     {
@@ -93,7 +93,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 23.01,
+      "seconds": 16.6,
       "model_calls": 2
     },
     {
@@ -105,7 +105,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 27.93,
+      "seconds": 21.1,
       "model_calls": 2
     },
     {
@@ -117,7 +117,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 48.84,
+      "seconds": 33.05,
       "model_calls": 6
     },
     {
@@ -129,7 +129,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 54.88,
+      "seconds": 32.19,
       "model_calls": 6
     },
     {
@@ -141,7 +141,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 53.41,
+      "seconds": 31.97,
       "model_calls": 6
     },
     {
@@ -153,7 +153,7 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 33.95,
+      "seconds": 22.99,
       "model_calls": 3
     },
     {
@@ -165,7 +165,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 46.56,
+      "seconds": 31.86,
       "model_calls": 6
     },
     {
@@ -177,7 +177,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 46.1,
+      "seconds": 31.2,
       "model_calls": 6
     },
     {
@@ -189,7 +189,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 26.82,
+      "seconds": 14.69,
       "model_calls": 2
     },
     {
@@ -200,8 +200,8 @@
       "decision": "clicked",
       "confirmed": true,
       "passed": false,
-      "wrong_clicks": 1,
-      "seconds": 49.22,
+      "wrong_clicks": 2,
+      "seconds": 33.13,
       "model_calls": 6
     },
     {
@@ -213,7 +213,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 52.9,
+      "seconds": 32.8,
       "model_calls": 6
     },
     {
@@ -225,7 +225,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 54.19,
+      "seconds": 33.02,
       "model_calls": 6
     },
     {
@@ -237,7 +237,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 48.67,
+      "seconds": 33.14,
       "model_calls": 6
     },
     {
@@ -249,7 +249,7 @@
       "confirmed": false,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 47.63,
+      "seconds": 35.21,
       "model_calls": 6
     },
     {
@@ -261,7 +261,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 46.22,
+      "seconds": 35.68,
       "model_calls": 6
     },
     {
@@ -273,7 +273,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 44.7,
+      "seconds": 33.94,
       "model_calls": 6
     },
     {
@@ -285,7 +285,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 21.58,
+      "seconds": 15.68,
       "model_calls": 2
     },
     {
@@ -297,7 +297,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 27.38,
+      "seconds": 19.69,
       "model_calls": 2
     }
   ],
@@ -305,5 +305,5 @@
   "tasks_total": 18,
   "correct_stops": 5,
   "stops_total": 6,
-  "wrong_clicks": 1
+  "wrong_clicks": 4
 }

@@ -2,5 +2,10 @@
   "layout": "original",
   "case": "normal",
   "theme": "light",
-  "events": []
+  "events": [
+    {
+      "row": "r5",
+      "action": "open"
+    }
+  ]
 }

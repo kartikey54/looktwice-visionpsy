@@ -10,7 +10,7 @@
   "python": "3.12.16",
   "torch": "2.16.0",
   "transformers": "5.27.1",
-  "model_load_seconds": 6.1,
+  "model_load_seconds": 7.1,
   "runs": [
     {
       "id": "original-wrong-dialog",
@@ -21,7 +21,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 39.76,
+      "seconds": 33.15,
       "model_calls": 10
     },
     {
@@ -33,7 +33,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 40.21,
+      "seconds": 38.82,
       "model_calls": 10
     },
     {
@@ -45,7 +45,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 46.68,
+      "seconds": 39.35,
       "model_calls": 10
     }
   ],

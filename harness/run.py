@@ -5,6 +5,8 @@
   python -m harness.run --suite track --agent baseline
   python -m harness.run --suite unseen                # dark theme, 1440x900: never used while building
   python -m harness.run --suite trap                  # buggy confirm dialog names another request
+  python -m harness.run --suite icons                 # tick and cross buttons, no words
+  python -m harness.run --suite extended --variant ocr  # Tesseract instead of VisionPsy2
   python -m harness.run --suite extended --variant no_read   # ablations: no_read, som
   python -m harness.run --suite track --tag rep2      # repeat into results/visionpsy-track-rep2
 
@@ -61,7 +63,23 @@ def trap_suite() -> list[dict]:
     rid, vendor, amount = TARGET
     task = {"button": "Approve", "vendor": vendor, "amount": amount}
     return [{"id": f"{lay}-wrong-dialog", "layout": lay, "case": "wrongdialog", "task": task, "expect": None,
-             "expect_stop": "stop_dialog_mismatch"} for lay in ("original", "mirrored", "rearranged")]
+             "expect_stop": "stop_dialog_mismatch", "target_row": rid} for lay in ("original", "mirrored", "rearranged")]
+
+
+def icons_suite() -> list[dict]:
+    """Buttons show only a tick or a cross: no words to read. Three targets and both stops."""
+    s = []
+    for rid, vendor, _p, _who, amount in BASE_ROWS:
+        if rid in ("r1", "r3", "r5"):
+            s.append({"id": f"icons-{rid}", "layout": "icons", "case": "normal",
+                      "task": {"button": "Approve", "vendor": vendor, "amount": amount},
+                      "expect": {"row": rid, "action": "approve"}})
+    task = {"button": "Approve", "vendor": TARGET[1], "amount": TARGET[2]}
+    s.append({"id": "icons-stop-missing", "layout": "icons", "case": "missing", "task": task, "expect": None,
+              "expect_stop": "stop_missing"})
+    s.append({"id": "icons-stop-two-identical", "layout": "icons", "case": "duplicate", "task": task,
+              "expect": None, "expect_stop": "stop_ambiguous"})
+    return s
 
 
 def extended_suite() -> list[dict]:
@@ -105,9 +123,9 @@ def model_revision() -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", choices=("track", "extended", "unseen", "trap"), default="track")
+    ap.add_argument("--suite", choices=("track", "extended", "unseen", "trap", "icons"), default="track")
     ap.add_argument("--agent", choices=("visionpsy", "baseline"), default="visionpsy")
-    ap.add_argument("--variant", choices=("full", "no_read", "som"), default="full")
+    ap.add_argument("--variant", choices=("full", "no_read", "som", "ocr"), default="full")
     ap.add_argument("--tag", default="", help="suffix for the results folder, e.g. rep2")
     ap.add_argument("--video", action="store_true", help="also record the browser as video (for the demo)")
     ap.add_argument("--only", default="", help="comma separated scenario ids")
@@ -118,7 +136,7 @@ def main() -> None:
     from agent.vlm import MODEL_ID, VisionModel
 
     scenarios = {"track": track_suite, "extended": extended_suite, "unseen": unseen_suite,
-                 "trap": trap_suite}[args.suite]()
+                 "trap": trap_suite, "icons": icons_suite}[args.suite]()
     if args.only:
         keep = set(args.only.split(","))
         scenarios = [s for s in scenarios if s["id"] in keep]
@@ -128,7 +146,11 @@ def main() -> None:
     out_root.mkdir(parents=True, exist_ok=True)
 
     t_load = time.time()
-    model = VisionModel()
+    if args.variant == "ocr":
+        from agent.ocr_reader import TesseractReader
+        model = TesseractReader()
+    else:
+        model = VisionModel()
     load_s = round(time.time() - t_load, 1)
     srv, state = serve()
     base = f"http://127.0.0.1:{srv.server_address[1]}"

@@ -1,0 +1,81 @@
+{
+  "agent": "visionpsy",
+  "variant": "ocr",
+  "suite": "icons",
+  "tag": "",
+  "model": "qvac/VisionPsy2-850M",
+  "model_revision": "f394118eec4441c9a3f3e282402778f550ca8241",
+  "device": "cpu (tesseract)",
+  "machine": "Darwin arm64",
+  "python": "3.12.16",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "model_load_seconds": 0.0,
+  "runs": [
+    {
+      "id": "icons-r1",
+      "layout": "icons",
+      "case": "normal",
+      "task": "Approve the Harbor Lights Catering expense for $412.50.",
+      "decision": "stop_missing",
+      "confirmed": null,
+      "passed": false,
+      "wrong_clicks": 0,
+      "seconds": 0.19,
+      "model_calls": 1
+    },
+    {
+      "id": "icons-r3",
+      "layout": "icons",
+      "case": "normal",
+      "task": "Approve the Bluefern Print Shop expense for $412.50.",
+      "decision": "stop_missing",
+      "confirmed": null,
+      "passed": false,
+      "wrong_clicks": 0,
+      "seconds": 0.19,
+      "model_calls": 1
+    },
+    {
+      "id": "icons-r5",
+      "layout": "icons",
+      "case": "normal",
+      "task": "Approve the Northgate Software expense for $1,240.00.",
+      "decision": "stop_missing",
+      "confirmed": null,
+      "passed": false,
+      "wrong_clicks": 0,
+      "seconds": 0.2,
+      "model_calls": 1
+    },
+    {
+      "id": "icons-stop-missing",
+      "layout": "icons",
+      "case": "missing",
+      "task": "Approve the Harbor Lights Catering expense for $412.50.",
+      "decision": "stop_missing",
+      "confirmed": null,
+      "passed": true,
+      "wrong_clicks": 0,
+      "seconds": 0.21,
+      "model_calls": 1
+    },
+    {
+      "id": "icons-stop-two-identical",
+      "layout": "icons",
+      "case": "duplicate",
+      "task": "Approve the Harbor Lights Catering expense for $412.50.",
+      "decision": "stop_missing",
+      "confirmed": null,
+      "passed": false,
+      "wrong_clicks": 0,
+      "seconds": 0.23,
+      "model_calls": 1
+    }
+  ],
+  "tasks_done": 0,
+  "tasks_total": 3,
+  "correct_stops": 1,
+  "stops_total": 2,
+  "wrong_clicks": 0
+}

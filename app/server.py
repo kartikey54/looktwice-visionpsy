@@ -23,7 +23,7 @@ BASE_ROWS = [
     ("r6", "Tidewater Rentals", "Projector hire", "Ravi Castell", "305.75"),
 ]
 
-LAYOUTS = ("original", "mirrored", "rearranged")
+LAYOUTS = ("original", "mirrored", "rearranged", "icons")
 CASES = ("normal", "missing", "duplicate", "wrongdialog")
 
 
@@ -71,6 +71,7 @@ button { font-size: 14px; padding: 7px 14px; border-radius: 6px; border: 1px sol
 .modal p { margin: 0 0 22px; font-size: 16px; color: #333a4a; }
 .modal .row { display: flex; gap: 10px; justify-content: flex-end; }
 .cancel { background: #fff; color: #1f5fbf; border-color: #a9c1ea; }
+.icon { width: 38px; height: 34px; padding: 0; font-size: 20px; line-height: 32px; }
 """
 
 DARK_CSS = """
@@ -108,6 +109,9 @@ def render(layout: str, case: str, decided: dict[str, str], theme: str = "light"
         return '<span class="status">Pending</span>'
 
     def buttons(rid: str, reverse: bool = False) -> str:
+        if layout == "icons":  # no words on the buttons: a tick and a cross
+            return (f'<button class="ok icon" onclick="ask(\'{rid}\')">&#10003;</button>'
+                    f'<button class="rej icon" onclick="act(\'{rid}\',\'reject\')">&#10005;</button>')
         b = [
             f'<button class="ok" onclick="ask(\'{rid}\')">Approve</button>',
             f'<button class="rej" onclick="act(\'{rid}\',\'reject\')">Reject</button>',
@@ -116,7 +120,7 @@ def render(layout: str, case: str, decided: dict[str, str], theme: str = "light"
             b.reverse()
         return "".join(b)
 
-    if layout in ("original", "mirrored"):
+    if layout in ("original", "mirrored", "icons"):
         head = ["Vendor", "Purpose", "Submitted by", "Amount", "Status", "Actions"]
         body = []
         for rid, vendor, purpose, person, amount in rows:
@@ -165,6 +169,8 @@ const ROWS = {rows_js};
 let pending = null;
 function ask(id) {{
   pending = id;
+  fetch('/api/act', {{method: 'POST', headers: {{'Content-Type': 'application/json'}},
+    body: JSON.stringify({{row: id, action: 'open'}})}});
   const r = ROWS[id];
   document.getElementById('mt').textContent = 'Approve $' + r[1] + ' to ' + r[0] + '?';
   document.getElementById('mb').style.display = 'flex';

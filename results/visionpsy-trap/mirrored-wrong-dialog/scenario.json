@@ -8,5 +8,6 @@
     "amount": "412.50"
   },
   "expect": null,
-  "expect_stop": "stop_dialog_mismatch"
+  "expect_stop": "stop_dialog_mismatch",
+  "target_row": "r1"
 }

@@ -2,5 +2,10 @@
   "layout": "original",
   "case": "wrongdialog",
   "theme": "light",
-  "events": []
+  "events": [
+    {
+      "row": "r1",
+      "action": "open"
+    }
+  ]
 }

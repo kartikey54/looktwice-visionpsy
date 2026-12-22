@@ -1,0 +1,354 @@
+{
+  "decision": "clicked",
+  "reason": "Clicked Approve at (1116, 417), then Confirm at (796, 436) for Northgate Software $1,240.00.",
+  "click": [
+    1116,
+    417
+  ],
+  "confirmed": true,
+  "seconds": 64.41,
+  "steps": [
+    {
+      "step": "read",
+      "image": "01-screen.png",
+      "answer": "{\n    \"vendor\": \"Harbor Lights Catering\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n,\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Tidewater Rentals\",\n    \"amount\": \"305.75\"\n}",
+      "records": [
+        [
+          "Harbor Lights Catering",
+          "412.50"
+        ],
+        [
+          "Harbor Lights Cafe",
+          "214.50"
+        ],
+        [
+          "Bluefern Print Shop",
+          "412.50"
+        ],
+        [
+          "Copperline Couriers",
+          "88.00"
+        ],
+        [
+          "Northgate Software",
+          "1240.00"
+        ],
+        [
+          "Tidewater Rentals",
+          "305.75"
+        ]
+      ],
+      "matches": 1
+    },
+    {
+      "step": "find",
+      "image": "02-find-candidates.png",
+      "answer": "1: Larkspur Studio\n2: Exp\n3: Dashboard\n4: Expenses\n5: Projects\n6: [checked]\n7: X\n8: Pending\n9: Settings\n10: [checked]\n11: X\n12: Pending\n13: [checked]\n14: X\n15: Pending\n16: [checked]\n17: X\n18: Pending\n19: [checked]\n20: X\n21: Pending\n22: [checked]\n23: X\n24: Pending",
+      "candidates": 24,
+      "labels": {
+        "1": "Larkspur Studio",
+        "2": "Exp",
+        "3": "Dashboard",
+        "4": "Expenses",
+        "5": "Projects",
+        "6": "[checked]",
+        "7": "X",
+        "8": "Pending",
+        "9": "Settings",
+        "10": "[checked]",
+        "11": "X",
+        "12": "Pending",
+        "13": "[checked]",
+        "14": "X",
+        "15": "Pending",
+        "16": "[checked]",
+        "17": "X",
+        "18": "Pending",
+        "19": "[checked]",
+        "20": "X",
+        "21": "Pending",
+        "22": "[checked]",
+        "23": "X",
+        "24": "Pending"
+      },
+      "wanted_buttons": [
+        [
+          12,
+          24,
+          160,
+          48
+        ],
+        [
+          1090,
+          146,
+          1142,
+          184
+        ],
+        [
+          1090,
+          208,
+          1142,
+          248
+        ],
+        [
+          1090,
+          272,
+          1142,
+          310
+        ],
+        [
+          1090,
+          334,
+          1142,
+          374
+        ],
+        [
+          1090,
+          398,
+          1142,
+          436
+        ],
+        [
+          1090,
+          460,
+          1142,
+          500
+        ]
+      ]
+    },
+    {
+      "step": "meaning",
+      "image": "02-find-candidates.png",
+      "answer": "1: approve  \n2: exp  \n3: dashboard  \n4: expenses  \n5: projects  \n6: approve (green check icon)  \n7: reject (red X)  \n8: pending  \n9: settings  \n10: approve (green check icon)  \n11: reject (red X)  \n12: pending  \n13: approve (green check icon)  \n14: reject (red X)  \n15: pending  \n16: approve (green check icon)  \n17: reject (red X)  \n18: pending  \n19: approve (green check icon)  \n20: reject (red X)  \n21: pending  \n22: approve (green check icon)  \n23: reject (red X)  \n24: pending",
+      "labels": {
+        "1": "approve",
+        "2": "exp",
+        "3": "dashboard",
+        "4": "expenses",
+        "5": "projects",
+        "6": "approve (green check icon)",
+        "7": "reject (red X)",
+        "8": "pending",
+        "9": "settings",
+        "10": "approve (green check icon)",
+        "11": "reject (red X)",
+        "12": "pending",
+        "13": "approve (green check icon)",
+        "14": "reject (red X)",
+        "15": "pending",
+        "16": "approve (green check icon)",
+        "17": "reject (red X)",
+        "18": "pending",
+        "19": "approve (green check icon)",
+        "20": "reject (red X)",
+        "21": "pending",
+        "22": "approve (green check icon)",
+        "23": "reject (red X)",
+        "24": "pending"
+      }
+    },
+    {
+      "step": "check",
+      "button": [
+        12,
+        24,
+        160,
+        48
+      ],
+      "record_box": [
+        1,
+        1,
+        200,
+        799
+      ],
+      "image": "03-record.png",
+      "answer": "Larkspur Studio\nDashboard\nExpenses\nProjects\nSettings",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1090,
+        146,
+        1142,
+        184
+      ],
+      "record_box": [
+        232,
+        134,
+        1248,
+        196
+      ],
+      "image": "04-record.png",
+      "answer": "Harbor Lights Catering\nTeam lunch\nMina Okafor\n$412.50\nPending\n[green check mark]\n[red X]",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1090,
+        208,
+        1142,
+        248
+      ],
+      "record_box": [
+        232,
+        197,
+        1248,
+        259
+      ],
+      "image": "05-record.png",
+      "answer": "Harbor Lights Cafe\nCoffee order\nTheo Varga\n$214.50\nPending\n[green check mark]\n[red X]",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1090,
+        272,
+        1142,
+        310
+      ],
+      "record_box": [
+        232,
+        260,
+        1248,
+        322
+      ],
+      "image": "06-record.png",
+      "answer": "Bluefern Print Shop\nBrochures\nAda Lindqvist\n$412.50\nPending\n[check mark]\n[X]",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1090,
+        334,
+        1142,
+        374
+      ],
+      "record_box": [
+        232,
+        323,
+        1248,
+        385
+      ],
+      "image": "07-record.png",
+      "answer": "Copperline Couriers\nParcel delivery\nSam Achebe\n$88.00\nPending\n[green check mark]\n[X]",
+      "match": false
+    },
+    {
+      "step": "check",
+      "button": [
+        1090,
+        398,
+        1142,
+        436
+      ],
+      "record_box": [
+        232,
+        386,
+        1248,
+        448
+      ],
+      "image": "08-record.png",
+      "answer": "Northgate Software\nDesign licences\nLena Moreau\n$1,240.00\nPending\n[green check mark]\n[red X]",
+      "match": true
+    },
+    {
+      "step": "check",
+      "button": [
+        1090,
+        460,
+        1142,
+        500
+      ],
+      "record_box": [
+        232,
+        449,
+        1248,
+        511
+      ],
+      "image": "09-record.png",
+      "answer": "Tidewater Rentals\nProjector hire\nRavi Castell\n$305.75\nPending\n[green check mark]\n[X]",
+      "match": false
+    },
+    {
+      "step": "decide",
+      "decision": "click",
+      "button": [
+        1090,
+        398,
+        1142,
+        436
+      ],
+      "image": "10-chosen.png"
+    },
+    {
+      "step": "dialog",
+      "image": "12-dialog-candidates.png",
+      "answer": "1: Larks\n2: Arkspur Studio\n3: Dashboard\n4: Expenses\n5: Projects\n6: \u2713\n7: X\n8: Pending\n9: Settings\n10: \u2713\n11: X\n12: Pending\n13: \u2713\n14: X\n15: Pending\n16: \u2713\n17: X\n18: Pending\n19: Nortl\n20: \u2713\n21: X\n22: Pending\n23: Confirm\n24: Cancel\n25: \u2713\n26: X\n27: Pending",
+      "candidates": 27,
+      "labels": {
+        "1": "Larks",
+        "2": "Arkspur Studio",
+        "3": "Dashboard",
+        "4": "Expenses",
+        "5": "Projects",
+        "6": "\u2713",
+        "7": "X",
+        "8": "Pending",
+        "9": "Settings",
+        "10": "\u2713",
+        "11": "X",
+        "12": "Pending",
+        "13": "\u2713",
+        "14": "X",
+        "15": "Pending",
+        "16": "\u2713",
+        "17": "X",
+        "18": "Pending",
+        "19": "Nortl",
+        "20": "\u2713",
+        "21": "X",
+        "22": "Pending",
+        "23": "Confirm",
+        "24": "Cancel",
+        "25": "\u2713",
+        "26": "X",
+        "27": "Pending"
+      },
+      "screen": "11-dialog-screen.png"
+    },
+    {
+      "step": "dialog-check",
+      "image": "13-dialog.png",
+      "answer": "Confirm approval\nApprove $1,240.00 to Northgate Software?\nCancel\nConfirm",
+      "match": true,
+      "button": [
+        750,
+        418,
+        842,
+        454
+      ],
+      "dialog_box": [
+        411,
+        322,
+        869,
+        478
+      ]
+    },
+    {
+      "step": "confirm",
+      "image": "15-after-record.png",
+      "screen": "14-after.png",
+      "answer": "Northgate Software\nDesign licences\nLena Moreau\n$1,240.00\nApproved\n[green check mark]\n[red X]",
+      "confirmed": true
+    },
+    {
+      "step": "result",
+      "decision": "clicked",
+      "reason": "Clicked Approve at (1116, 417), then Confirm at (796, 436) for Northgate Software $1,240.00."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "label candidates (find)",
+    "question": "(tesseract --psm 6)",
+    "answer": "1.\n2. Exp\n\n3.\n4.\n5.\n6.\n\n7 Xx\n\n8. Pending\n9.\n10.\nuu. x\n\n12. Pending\n13.\n14. x\n\n15. Pending\n16.\n7. Xx\n\n18. Pending\n19.\n20. x\n\n21, Pending\n22.\n23. x\n\n24, \u2014 Pending",
+    "seconds": 0.11,
+    "image": "02-find-candidates.png"
+  }
+]

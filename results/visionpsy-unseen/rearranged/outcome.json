@@ -6,7 +6,7 @@
     128
   ],
   "confirmed": true,
-  "seconds": 63.81,
+  "seconds": 39.87,
   "steps": [
     {
       "step": "read",
@@ -235,7 +235,7 @@
     {
       "step": "dialog",
       "image": "11-dialog-candidates.png",
-      "answer": "1: Reject\n2: Approve\n3: Approve\n4: Approve\n5: Reject\n6: Reject\n7: Pending\n8: Approve\n9: Reject\n10: Approve\n11: Reject\n12: Conf\n13: Rights Cat\n14: Approve $412.50 to\n15: Harbor\n16: ering?\n17: Pending\n18: Pending\n19: Cancel\n20: Confirm\n21: Cancel",
+      "answer": "1: Reject\n2: Approve\n3: Approve\n4: Approve\n5: Reject\n6: Reject\n7: Pending\n8: Approve\n9: Reject\n10: Approve\n11: Reject\n12: Conf\n13: Rights Cat\n14: Approve $412.50 to\n15: Harbor\n16. tering?\n17: Pending\n18: Pending\n19: Cancel\n20: Confirm\n21: Cancel",
       "candidates": 21,
       "labels": {
         "1": "Reject",
@@ -253,7 +253,7 @@
         "13": "Rights Cat",
         "14": "Approve $412.50 to",
         "15": "Harbor",
-        "16": "ering?",
+        "16": "tering?",
         "17": "Pending",
         "18": "Pending",
         "19": "Cancel",

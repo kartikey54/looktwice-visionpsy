@@ -3,14 +3,14 @@
     "purpose": "ground",
     "question": "Locate the \"Approve\" button for the Tidewater Rentals expense of $305.75. Output its bounding box as JSON {\"bbox_2d\": [x1, y1, x2, y2]}.",
     "answer": "{\n    \"bbox_2d\": [705, 156, 817, 196]\n}",
-    "seconds": 6.62,
+    "seconds": 5.98,
     "image": ""
   },
   {
     "purpose": "ground confirm",
     "question": "Locate the \"Confirm\" button. Output its bounding box as JSON {\"bbox_2d\": [x1, y1, x2, y2]}.",
     "answer": "```json\n{\"bbox_2d\": [725, 160, 796, 198]}\n```",
-    "seconds": 6.35,
+    "seconds": 5.94,
     "image": ""
   }
 ]

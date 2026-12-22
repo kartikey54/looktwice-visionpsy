@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "label candidates (find)",
+    "question": "(tesseract --psm 6)",
+    "answer": "1 Larkspur Studio\n2.\n3.\n4.\n5.\n6. Reject\n7. Pending\n8.\n0.\n10. \u2014 Reject\nLL. Pending\nv2.\n13. Reject\n14, Pending\n1s.\n16. \u2014 Reject\n17. Pending\n1s.\n19. \u2014 Reject\n20. Pending\n21.\n22, \u2014 Reject\n23. Pending",
+    "seconds": 0.12,
+    "image": "02-find-candidates.png"
+  }
+]

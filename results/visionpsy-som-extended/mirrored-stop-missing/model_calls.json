@@ -3,14 +3,14 @@
     "purpose": "read screen",
     "question": "List every expense request on this screen as JSON lines with keys vendor and amount. Include every request, even repeated ones.",
     "answer": "{\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n,\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Tidewater Rentals\",\n    \"amount\": \"305.75\"\n}",
-    "seconds": 19.14,
+    "seconds": 9.22,
     "image": "01-screen.png"
   },
   {
     "purpose": "label candidates (find)",
     "question": "Each numbered line shows one small piece of a screen. Read the text in each piece. Answer one line per number, like \"1: text\".",
     "answer": "1: Larkspur Studio\n2: Dashboard\n3: Expenses\n4: Projects\n5: Approve\n6: Reject\n7: Pending\n8: Settings\n9: Approve\n10: Reject\n11: Pending\n12: Approve\n13: Reject\n14: Pending\n15: Approve\n16: Reject\n17: Pending\n18: Approve\n19: Reject\n20: Pending",
-    "seconds": 7.27,
+    "seconds": 5.33,
     "image": "02-find-candidates.png"
   }
 ]

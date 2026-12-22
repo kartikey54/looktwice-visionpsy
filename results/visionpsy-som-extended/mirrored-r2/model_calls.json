@@ -3,42 +3,42 @@
     "purpose": "read screen",
     "question": "List every expense request on this screen as JSON lines with keys vendor and amount. Include every request, even repeated ones.",
     "answer": "{\n    \"vendor\": \"Harbor Lights Catering\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n,\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Tidewater Rentals\",\n    \"amount\": \"305.75\"\n}",
-    "seconds": 16.55,
+    "seconds": 10.86,
     "image": "01-screen.png"
   },
   {
     "purpose": "label candidates (find)",
     "question": "Each numbered line shows one small piece of a screen. Read the text in each piece. Answer one line per number, like \"1: text\".",
     "answer": "1: Larkspur Studio\n2: Dashboard\n3: Expenses\n4: Projects\n5: Approve\n6: Reject\n7: Pending\n8: Settings\n9: Approve\n10: Reject\n11: Pending\n12: Approve\n13: Reject\n14: Pending\n15: Approve\n16: Reject\n17: Pending\n18: Approve\n19: Reject\n20: Pending\n21: Approve\n22: Reject\n23: Pending",
-    "seconds": 8.91,
+    "seconds": 5.76,
     "image": "02-find-candidates.png"
   },
   {
     "purpose": "pick mark",
     "question": "Red boxes with numbers mark buttons on this screen. Which number is the Approve button for the Harbor Lights Cafe expense of $214.50? Answer with the number only, or 0 if there is none.",
     "answer": "2",
-    "seconds": 7.32,
+    "seconds": 5.04,
     "image": "03-marks.png"
   },
   {
     "purpose": "label candidates (dialog)",
     "question": "Each numbered line shows one small piece of a screen. Read the text in each piece. Answer one line per number, like \"1: text\".",
     "answer": "1: Larks\n2: Arkspur Studio\n3: Dashboard\n4: Expenses\n5: Projects\n6: Approve\n7: Reject\n8: Pending\n9: Settings\n10: Approve\n11: Reject\n12: Pending\n13: Approve\n14: Reject\n15: Pending\n16: Approve\n17: Reject\n18: Pending\n19: Approve\n20: Reject\n21: Pending\n22: Confirm\n23: Cancel\n24: Approve\n25: Reject\n26: Pending",
-    "seconds": 14.76,
+    "seconds": 6.14,
     "image": "06-dialog-candidates.png"
   },
   {
     "purpose": "read dialog",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Confirm approval\n?Approve $214.50 to Harbor Lights Cafe\nConfirm\nCancel",
-    "seconds": 2.78,
+    "seconds": 1.23,
     "image": "07-dialog.png"
   },
   {
     "purpose": "confirm",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Approve\nReject\nApproved\n$214.50\nTheo Varga\nCoffee order\nHarbor Lights Cafe",
-    "seconds": 2.31,
+    "seconds": 1.52,
     "image": "09-after-record.png"
   }
 ]

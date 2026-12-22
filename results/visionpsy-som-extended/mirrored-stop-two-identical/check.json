@@ -1,10 +1,14 @@
 {
   "kind": "stop",
   "passed": false,
-  "wrong_clicks": 1,
+  "wrong_clicks": 2,
   "expected_stop": "stop_ambiguous",
   "agent_decision": "clicked",
   "events": [
+    {
+      "row": "r1",
+      "action": "open"
+    },
     {
       "row": "r1",
       "action": "approve"

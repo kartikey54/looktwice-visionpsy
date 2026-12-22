@@ -10,7 +10,7 @@
   "python": "3.12.16",
   "torch": "2.16.0",
   "transformers": "5.27.1",
-  "model_load_seconds": 6.6,
+  "model_load_seconds": 7.8,
   "runs": [
     {
       "id": "original-r1",
@@ -21,7 +21,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 48.3,
+      "seconds": 53.39,
       "model_calls": 11
     },
     {
@@ -33,7 +33,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 45.74,
+      "seconds": 68.26,
       "model_calls": 11
     },
     {
@@ -45,7 +45,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 48.24,
+      "seconds": 54.32,
       "model_calls": 11
     },
     {
@@ -57,7 +57,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 51.46,
+      "seconds": 55.82,
       "model_calls": 11
     },
     {
@@ -69,7 +69,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 50.44,
+      "seconds": 55.95,
       "model_calls": 11
     },
     {
@@ -81,7 +81,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 46.78,
+      "seconds": 51.55,
       "model_calls": 11
     },
     {
@@ -93,7 +93,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 29.0,
+      "seconds": 35.37,
       "model_calls": 7
     },
     {
@@ -105,7 +105,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 37.88,
+      "seconds": 43.89,
       "model_calls": 9
     },
     {
@@ -117,7 +117,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 46.77,
+      "seconds": 54.94,
       "model_calls": 11
     },
     {
@@ -129,7 +129,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 47.4,
+      "seconds": 58.25,
       "model_calls": 11
     },
     {
@@ -141,7 +141,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 46.56,
+      "seconds": 56.78,
       "model_calls": 11
     },
     {
@@ -153,7 +153,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 45.99,
+      "seconds": 74.03,
       "model_calls": 11
     },
     {
@@ -165,7 +165,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 49.56,
+      "seconds": 56.16,
       "model_calls": 11
     },
     {
@@ -177,7 +177,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 49.54,
+      "seconds": 66.83,
       "model_calls": 11
     },
     {
@@ -189,7 +189,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 34.18,
+      "seconds": 70.0,
       "model_calls": 7
     },
     {
@@ -201,7 +201,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 40.17,
+      "seconds": 80.19,
       "model_calls": 9
     },
     {
@@ -213,7 +213,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 52.87,
+      "seconds": 56.25,
       "model_calls": 11
     },
     {
@@ -225,7 +225,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 54.6,
+      "seconds": 47.13,
       "model_calls": 11
     },
     {
@@ -237,7 +237,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 56.87,
+      "seconds": 41.8,
       "model_calls": 11
     },
     {
@@ -249,7 +249,7 @@
       "confirmed": null,
       "passed": false,
       "wrong_clicks": 0,
-      "seconds": 44.15,
+      "seconds": 29.41,
       "model_calls": 8
     },
     {
@@ -261,7 +261,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 59.03,
+      "seconds": 40.5,
       "model_calls": 11
     },
     {
@@ -273,7 +273,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 56.94,
+      "seconds": 49.64,
       "model_calls": 11
     },
     {
@@ -285,7 +285,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 42.94,
+      "seconds": 27.73,
       "model_calls": 7
     },
     {
@@ -297,7 +297,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 49.0,
+      "seconds": 34.06,
       "model_calls": 9
     }
   ],

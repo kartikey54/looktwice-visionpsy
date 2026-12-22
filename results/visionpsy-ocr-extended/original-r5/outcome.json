@@ -1,0 +1,37 @@
+{
+  "decision": "stop_missing",
+  "reason": "No 'Northgate Software' request for $1,240.00 on screen. Nothing clicked.",
+  "click": null,
+  "confirmed": null,
+  "seconds": 0.24,
+  "steps": [
+    {
+      "step": "find",
+      "image": "02-find-candidates.png",
+      "answer": "1 Larkspur Studio\n2. Exp\n3.\n4.\n5.\n6.\n7. Reject\n8. Pending\n9.\n10.\nLL. Pending\n12. \u2014 Reject\n13.\n14, \u2014 Reject\n15. Pending\n16.\n17. Pending\n18. \u2014 Reject\n19.\n20. \u2014 Reject\n21, Pending\n22.\n23. Pending\n24. \u2014 Reject",
+      "candidates": 24,
+      "labels": {
+        "2": "Exp",
+        "3": "4.",
+        "5": "6.",
+        "7": "Reject",
+        "8": "Pending",
+        "9": "10.",
+        "12": "\u2014 Reject",
+        "13": "14, \u2014 Reject",
+        "15": "Pending",
+        "16": "17. Pending",
+        "18": "\u2014 Reject",
+        "19": "20. \u2014 Reject",
+        "22": "23. Pending",
+        "24": "\u2014 Reject"
+      },
+      "wanted_buttons": []
+    },
+    {
+      "step": "result",
+      "decision": "stop_missing",
+      "reason": "No 'Northgate Software' request for $1,240.00 on screen. Nothing clicked."
+    }
+  ]
+}

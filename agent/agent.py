@@ -110,13 +110,19 @@ SOM_Q = (
     "Red boxes with numbers mark buttons on this screen. Which number is the {button} button for the "
     "{vendor} expense of ${amount}? Answer with the number only, or 0 if there is none."
 )
-VARIANTS = ("full", "no_read", "som")
+MEANING_Q = (
+    "Each numbered line shows one control from a screen. Some show only an icon or a symbol. "
+    "For each number, say in one word what clicking it most likely does: approve, reject, cancel, confirm, "
+    'or other. Answer one line per number, like "1: approve".'
+)
+VARIANTS = ("full", "no_read", "som", "ocr")
 
 
 class Agent:
     """variant: "full" (default), or an ablation:
     "no_read"  decide from the row/card checks only (skip the full-screen read)
     "som"      skip the row/card checks; VisionPsy2 picks a numbered mark instead
+    "ocr"      plain OCR (Tesseract) in place of VisionPsy2: no full-screen read, no icon meaning
     """
 
     def __init__(self, model, out_dir: Path | None = None, variant: str = "full"):
@@ -147,7 +153,17 @@ class Agent:
         labels = parse_labels(ans)
         steps.append({"step": step, "image": sheet_name, "answer": ans, "candidates": len(boxes),
                       "labels": {str(k): v for k, v in labels.items()}})
+        self._sheet = (sheet, sheet_name, len(boxes))
         return boxes, labels
+
+    def _meaning(self, steps: list, word: str) -> dict[int, str]:
+        """No box says the word (icon-only buttons): ask VisionPsy2 what each control does."""
+        sheet, sheet_name, n = self._sheet
+        ans = self._ask(sheet, MEANING_Q, "control meaning", 8 * n + 20, sheet_name)
+        meanings = parse_labels(ans)
+        steps.append({"step": "meaning", "image": sheet_name, "answer": ans,
+                      "labels": {str(k): v for k, v in meanings.items()}})
+        return meanings
 
     @staticmethod
     def _with_label(boxes, labels, word: str) -> list[Box]:
@@ -186,7 +202,7 @@ class Agent:
 
         # 1. READ the whole screen
         read_hits = None
-        if self.variant != "no_read":
+        if self.variant not in ("no_read", "ocr"):
             ans = self._ask(shot, READ_Q, "read screen", 400, shot_name)
             records = parse_records(ans)
             read_hits = sum(1 for v, a in records if norm_vendor(v) == want_v and norm_amount(a) == want_a)
@@ -196,7 +212,11 @@ class Agent:
         # 2. FIND candidate controls by pixels, label them with one OCR call
         boxes, labels = self._label(shot, steps, "find")
         wanted = self._with_label(boxes, labels, task.button)
-        steps[-1]["wanted_buttons"] = [b.as_list() for b in wanted]
+        find_step = steps[-1]
+        if not wanted and self.variant != "ocr":
+            meanings = {k: (v.split() or [""])[0] for k, v in self._meaning(steps, task.button).items()}
+            wanted = self._with_label(boxes, meanings, task.button)
+        find_step["wanted_buttons"] = [b.as_list() for b in wanted]
 
         # 3. CHECK the row or card around each wanted button
         hits: list[tuple[Box, Box]] = []

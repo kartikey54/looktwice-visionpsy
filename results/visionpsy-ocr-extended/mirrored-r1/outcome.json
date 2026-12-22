@@ -1,0 +1,36 @@
+{
+  "decision": "stop_missing",
+  "reason": "No 'Harbor Lights Catering' request for $412.50 on screen. Nothing clicked.",
+  "click": null,
+  "confirmed": null,
+  "seconds": 0.22,
+  "steps": [
+    {
+      "step": "find",
+      "image": "02-find-candidates.png",
+      "answer": "1 Larkspur Studio\n2.\n3.\n4.\n5.\n6. Reject\n7. Pending\n8.\n0.\n10. \u2014 Reject\nLL. Pending\nv2.\n13. Reject\n14, Pending\n1s.\n16. \u2014 Reject\n17. Pending\n1s.\n19. \u2014 Reject\n20. Pending\n21.\n22, \u2014 Reject\n23. Pending",
+      "candidates": 23,
+      "labels": {
+        "2": "3.",
+        "4": "5.",
+        "6": "Reject",
+        "7": "Pending",
+        "8": "0.",
+        "10": "\u2014 Reject",
+        "13": "Reject",
+        "16": "\u2014 Reject",
+        "17": "Pending",
+        "19": "\u2014 Reject",
+        "20": "Pending",
+        "21": "22, \u2014 Reject",
+        "23": "Pending"
+      },
+      "wanted_buttons": []
+    },
+    {
+      "step": "result",
+      "decision": "stop_missing",
+      "reason": "No 'Harbor Lights Catering' request for $412.50 on screen. Nothing clicked."
+    }
+  ]
+}

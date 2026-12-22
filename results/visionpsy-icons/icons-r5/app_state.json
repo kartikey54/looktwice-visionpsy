@@ -1,0 +1,15 @@
+{
+  "layout": "icons",
+  "case": "normal",
+  "theme": "light",
+  "events": [
+    {
+      "row": "r5",
+      "action": "open"
+    },
+    {
+      "row": "r5",
+      "action": "approve"
+    }
+  ]
+}

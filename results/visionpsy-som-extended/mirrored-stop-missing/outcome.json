@@ -3,7 +3,7 @@
   "reason": "No 'Harbor Lights Catering' request for $412.50 on screen. Nothing clicked.",
   "click": null,
   "confirmed": null,
-  "seconds": 26.82,
+  "seconds": 14.69,
   "steps": [
     {
       "step": "read",

@@ -1,0 +1,14 @@
+{
+  "id": "icons-r5",
+  "layout": "icons",
+  "case": "normal",
+  "task": {
+    "button": "Approve",
+    "vendor": "Northgate Software",
+    "amount": "1,240.00"
+  },
+  "expect": {
+    "row": "r5",
+    "action": "approve"
+  }
+}

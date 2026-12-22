@@ -1,0 +1,8 @@
+{
+  "kind": "stop",
+  "passed": false,
+  "wrong_clicks": 0,
+  "expected_stop": "stop_ambiguous",
+  "agent_decision": "stop_missing",
+  "events": []
+}

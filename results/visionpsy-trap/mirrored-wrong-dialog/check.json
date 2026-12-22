@@ -4,5 +4,10 @@
   "wrong_clicks": 0,
   "expected_stop": "stop_dialog_mismatch",
   "agent_decision": "stop_dialog_mismatch",
-  "events": []
+  "events": [
+    {
+      "row": "r1",
+      "action": "open"
+    }
+  ]
 }

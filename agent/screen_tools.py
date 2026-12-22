@@ -7,6 +7,7 @@ about the app; VisionPsy2 decides what each box is.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -91,9 +92,11 @@ def find_candidates(img: Image.Image, scale: int = 2) -> list[Box]:
     return boxes
 
 
+FONT = str(Path(__file__).with_name("fonts") / "DejaVuSans-Bold.ttf")  # bundled, same on every OS
+
+
 def _font(size: int):
-    for p in ("/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/System/Library/Fonts/Helvetica.ttc",
-              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+    for p in (FONT,):
         try:
             return ImageFont.truetype(p, size)
         except OSError:

@@ -3,7 +3,7 @@
   "reason": "Screen read found 1, record checks found 0. They disagree, so nothing clicked.",
   "click": null,
   "confirmed": null,
-  "seconds": 44.15,
+  "seconds": 29.41,
   "steps": [
     {
       "step": "read",

@@ -3,14 +3,14 @@
     "purpose": "ground",
     "question": "Locate the \"Approve\" button for the Bluefern Print Shop expense of $412.50. Output its bounding box as JSON {\"bbox_2d\": [x1, y1, x2, y2]}.",
     "answer": "{\n    \"bbox_2d\": [\n        107, 136, 285, 207\n    ]\n}",
-    "seconds": 6.39,
+    "seconds": 8.56,
     "image": ""
   },
   {
     "purpose": "ground confirm",
     "question": "Locate the \"Confirm\" button. Output its bounding box as JSON {\"bbox_2d\": [x1, y1, x2, y2]}.",
     "answer": "```json\n{\"bbox_2d\": [85, 137, 206, 206], \"label\": \"Confirm\"}\n```",
-    "seconds": 6.58,
+    "seconds": 7.06,
     "image": ""
   }
 ]

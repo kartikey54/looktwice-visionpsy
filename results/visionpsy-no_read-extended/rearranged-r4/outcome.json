@@ -3,7 +3,7 @@
   "reason": "No 'Copperline Couriers' request for $88.00 on screen. Nothing clicked.",
   "click": null,
   "confirmed": null,
-  "seconds": 25.31,
+  "seconds": 26.54,
   "steps": [
     {
       "step": "find",

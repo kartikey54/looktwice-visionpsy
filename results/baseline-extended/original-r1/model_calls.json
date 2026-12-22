@@ -3,14 +3,14 @@
     "purpose": "ground",
     "question": "Locate the \"Approve\" button for the Harbor Lights Catering expense of $412.50. Output its bounding box as JSON {\"bbox_2d\": [x1, y1, x2, y2]}.",
     "answer": "{\n    \"bbox_2d\": [\n        \"720, 167, 837, 206\"\n    ]\n}",
-    "seconds": 6.87,
+    "seconds": 4.66,
     "image": ""
   },
   {
     "purpose": "ground confirm",
     "question": "Locate the \"Confirm\" button. Output its bounding box as JSON {\"bbox_2d\": [x1, y1, x2, y2]}.",
     "answer": "```json\n{\"bbox_2d\": [725, 187, 836, 237], \"label\": \"Confirm\"}\n```",
-    "seconds": 7.64,
+    "seconds": 4.78,
     "image": ""
   }
 ]

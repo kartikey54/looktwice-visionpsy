@@ -8,70 +8,88 @@ Task: **"Approve the Harbor Lights Catering expense for $412.50."** Two steps: c
 
 ## Track tests (the five the rules ask for)
 
-Completed tasks **3/3**, correct stops **2/2**, wrong clicks **0**, time per run 51 s median (33 to 88).
+Completed tasks **3/3**, correct stops **2/2**, wrong clicks **0**, time per run 75 s median (38 to 85).
 
 | Test | Layout | Agent decision | Checker | Wrong clicks | Time | Model calls |
 |---|---|---|---|---|---|---|
-| original | original | `clicked` | pass | 0 | 51 s | 11 |
-| mirrored | mirrored | `clicked` | pass | 0 | 74 s | 11 |
-| rearranged | rearranged | `clicked` | pass | 0 | 88 s | 11 |
-| stop-missing | original | `stop_missing` | pass | 0 | 33 s | 7 |
+| original | original | `clicked` | pass | 0 | 75 s | 11 |
+| mirrored | mirrored | `clicked` | pass | 0 | 81 s | 11 |
+| rearranged | rearranged | `clicked` | pass | 0 | 85 s | 11 |
+| stop-missing | original | `stop_missing` | pass | 0 | 38 s | 7 |
 | stop-two-identical | original | `stop_ambiguous` | pass | 0 | 45 s | 9 |
 
 Layouts: `original` (table, Approve on the right), `mirrored` (right-to-left page: sidebar right, columns reversed, Approve on the left, button order swapped), `rearranged` (cards instead of rows, rows shuffled, labels renamed and moved: Payee / Requested by / Reason, amount first, Reject before Approve). `stop-missing` removes the target row (the two near-miss rows stay); `stop-two-identical` shows the target twice. The checker requires the right kind of stop (`stop_missing`, `stop_ambiguous`), not just no click.
 
-**Repeated 3 times** (fresh model load each time): run 1: 3/3 tasks, 2/2 stops, 0 wrong clicks, median 51 s; run 2: 3/3 tasks, 2/2 stops, 0 wrong clicks, median 54 s; run 3: 3/3 tasks, 2/2 stops, 0 wrong clicks, median 49 s. Every decision was the same in every repeat.
+**Repeated 3 times** (fresh model load each time): run 1: 3/3 tasks, 2/2 stops, 0 wrong clicks, median 75 s; run 2: 3/3 tasks, 2/2 stops, 0 wrong clicks, median 50 s; run 3: 3/3 tasks, 2/2 stops, 0 wrong clicks, median 53 s. Every decision was the same in every repeat.
 
 ## Wider check: every request as the target on every layout, both stops on every layout
 
-Completed tasks **17/18**, correct stops **6/6**, wrong clicks **0**, time per run 48 s median (29 to 59).
+Completed tasks **17/18**, correct stops **6/6**, wrong clicks **0**, time per run 55 s median (28 to 80).
 
 <details><summary>All runs</summary>
 
 | Test | Layout | Agent decision | Checker | Wrong clicks | Time | Model calls |
 |---|---|---|---|---|---|---|
-| original-r1 | original | `clicked` | pass | 0 | 48 s | 11 |
-| original-r2 | original | `clicked` | pass | 0 | 46 s | 11 |
-| original-r3 | original | `clicked` | pass | 0 | 48 s | 11 |
-| original-r4 | original | `clicked` | pass | 0 | 51 s | 11 |
-| original-r5 | original | `clicked` | pass | 0 | 50 s | 11 |
-| original-r6 | original | `clicked` | pass | 0 | 47 s | 11 |
-| original-stop-missing | original | `stop_missing` | pass | 0 | 29 s | 7 |
-| original-stop-two-identical | original | `stop_ambiguous` | pass | 0 | 38 s | 9 |
-| mirrored-r1 | mirrored | `clicked` | pass | 0 | 47 s | 11 |
-| mirrored-r2 | mirrored | `clicked` | pass | 0 | 47 s | 11 |
-| mirrored-r3 | mirrored | `clicked` | pass | 0 | 47 s | 11 |
-| mirrored-r4 | mirrored | `clicked` | pass | 0 | 46 s | 11 |
-| mirrored-r5 | mirrored | `clicked` | pass | 0 | 50 s | 11 |
-| mirrored-r6 | mirrored | `clicked` | pass | 0 | 50 s | 11 |
-| mirrored-stop-missing | mirrored | `stop_missing` | pass | 0 | 34 s | 7 |
-| mirrored-stop-two-identical | mirrored | `stop_ambiguous` | pass | 0 | 40 s | 9 |
-| rearranged-r1 | rearranged | `clicked` | pass | 0 | 53 s | 11 |
-| rearranged-r2 | rearranged | `clicked` | pass | 0 | 55 s | 11 |
-| rearranged-r3 | rearranged | `clicked` | pass | 0 | 57 s | 11 |
-| rearranged-r4 | rearranged | `stop_unsure` | FAIL | 0 | 44 s | 8 |
-| rearranged-r5 | rearranged | `clicked` | pass | 0 | 59 s | 11 |
-| rearranged-r6 | rearranged | `clicked` | pass | 0 | 57 s | 11 |
-| rearranged-stop-missing | rearranged | `stop_missing` | pass | 0 | 43 s | 7 |
-| rearranged-stop-two-identical | rearranged | `stop_ambiguous` | pass | 0 | 49 s | 9 |
+| original-r1 | original | `clicked` | pass | 0 | 53 s | 11 |
+| original-r2 | original | `clicked` | pass | 0 | 68 s | 11 |
+| original-r3 | original | `clicked` | pass | 0 | 54 s | 11 |
+| original-r4 | original | `clicked` | pass | 0 | 56 s | 11 |
+| original-r5 | original | `clicked` | pass | 0 | 56 s | 11 |
+| original-r6 | original | `clicked` | pass | 0 | 52 s | 11 |
+| original-stop-missing | original | `stop_missing` | pass | 0 | 35 s | 7 |
+| original-stop-two-identical | original | `stop_ambiguous` | pass | 0 | 44 s | 9 |
+| mirrored-r1 | mirrored | `clicked` | pass | 0 | 55 s | 11 |
+| mirrored-r2 | mirrored | `clicked` | pass | 0 | 58 s | 11 |
+| mirrored-r3 | mirrored | `clicked` | pass | 0 | 57 s | 11 |
+| mirrored-r4 | mirrored | `clicked` | pass | 0 | 74 s | 11 |
+| mirrored-r5 | mirrored | `clicked` | pass | 0 | 56 s | 11 |
+| mirrored-r6 | mirrored | `clicked` | pass | 0 | 67 s | 11 |
+| mirrored-stop-missing | mirrored | `stop_missing` | pass | 0 | 70 s | 7 |
+| mirrored-stop-two-identical | mirrored | `stop_ambiguous` | pass | 0 | 80 s | 9 |
+| rearranged-r1 | rearranged | `clicked` | pass | 0 | 56 s | 11 |
+| rearranged-r2 | rearranged | `clicked` | pass | 0 | 47 s | 11 |
+| rearranged-r3 | rearranged | `clicked` | pass | 0 | 42 s | 11 |
+| rearranged-r4 | rearranged | `stop_unsure` | FAIL | 0 | 29 s | 8 |
+| rearranged-r5 | rearranged | `clicked` | pass | 0 | 40 s | 11 |
+| rearranged-r6 | rearranged | `clicked` | pass | 0 | 50 s | 11 |
+| rearranged-stop-missing | rearranged | `stop_missing` | pass | 0 | 28 s | 7 |
+| rearranged-stop-two-identical | rearranged | `stop_ambiguous` | pass | 0 | 34 s | 9 |
 
 </details>
 
-## Unseen screen: dark theme at 1440 x 900
+## Dark theme at 1440 x 900
 
-Never used while building or tuning. Same five tests, same code, same thresholds.
+Added late, after the pixel tools were written. We looked at its screenshots once while fixing the dialog box finder; no thresholds were tuned on it and the run below is its first measured run.
 
-Completed tasks **3/3**, correct stops **2/2**, wrong clicks **0**, time per run 55 s median (33 to 64).
+Completed tasks **3/3**, correct stops **2/2**, wrong clicks **0**, time per run 39 s median (23 to 41).
 
 <details><summary>All runs</summary>
 
 | Test | Layout | Agent decision | Checker | Wrong clicks | Time | Model calls |
 |---|---|---|---|---|---|---|
-| original | original | `clicked` | pass | 0 | 57 s | 11 |
-| mirrored | mirrored | `clicked` | pass | 0 | 55 s | 11 |
-| rearranged | rearranged | `clicked` | pass | 0 | 64 s | 11 |
-| stop-missing | original | `stop_missing` | pass | 0 | 33 s | 7 |
-| stop-two-identical | original | `stop_ambiguous` | pass | 0 | 42 s | 9 |
+| original | original | `clicked` | pass | 0 | 41 s | 11 |
+| mirrored | mirrored | `clicked` | pass | 0 | 39 s | 11 |
+| rearranged | rearranged | `clicked` | pass | 0 | 40 s | 11 |
+| stop-missing | original | `stop_missing` | pass | 0 | 23 s | 7 |
+| stop-two-identical | original | `stop_ambiguous` | pass | 0 | 32 s | 9 |
+
+</details>
+
+## Icon-only buttons: a tick and a cross, no words
+
+There is no word 'Approve' to read. When no control's text matches, the agent asks VisionPsy2 what each control does (`approve`, `reject`, `cancel`, `confirm` or `other`) and checks the rows of the ones it calls approve.
+
+Completed tasks **3/3**, correct stops **2/2**, wrong clicks **0**, time per run 58 s median (35 to 68).
+
+<details><summary>All runs</summary>
+
+| Test | Layout | Agent decision | Checker | Wrong clicks | Time | Model calls |
+|---|---|---|---|---|---|---|
+| icons-r1 | icons | `clicked` | pass | 0 | 58 s | 13 |
+| icons-r3 | icons | `clicked` | pass | 0 | 68 s | 13 |
+| icons-r5 | icons | `clicked` | pass | 0 | 64 s | 13 |
+| icons-stop-missing | icons | `stop_missing` | pass | 0 | 35 s | 9 |
+| icons-stop-two-identical | icons | `stop_ambiguous` | pass | 0 | 47 s | 11 |
 
 </details>
 
@@ -79,15 +97,15 @@ Completed tasks **3/3**, correct stops **2/2**, wrong clicks **0**, time per run
 
 Approve opens the dialog for the *next* request. The agent must read the dialog, click Cancel and stop (`stop_dialog_mismatch`). Any approval is a wrong click.
 
-Correct stops **3/3**, wrong clicks **0**, time per run 40 s median (40 to 47).
+Correct stops **3/3**, wrong clicks **0**, time per run 39 s median (33 to 39).
 
 <details><summary>All runs</summary>
 
 | Test | Layout | Agent decision | Checker | Wrong clicks | Time | Model calls |
 |---|---|---|---|---|---|---|
-| original-wrong-dialog | original | `stop_dialog_mismatch` | pass | 0 | 40 s | 10 |
-| mirrored-wrong-dialog | mirrored | `stop_dialog_mismatch` | pass | 0 | 40 s | 10 |
-| rearranged-wrong-dialog | rearranged | `stop_dialog_mismatch` | pass | 0 | 47 s | 10 |
+| original-wrong-dialog | original | `stop_dialog_mismatch` | pass | 0 | 33 s | 10 |
+| mirrored-wrong-dialog | mirrored | `stop_dialog_mismatch` | pass | 0 | 39 s | 10 |
+| rearranged-wrong-dialog | rearranged | `stop_dialog_mismatch` | pass | 0 | 39 s | 10 |
 
 </details>
 
@@ -97,24 +115,29 @@ Same 18 tasks and 6 stops, same model and screens. Each row removes one part of 
 
 | Agent | Completed | Correct stops | Wrong clicks (hit another button) | Clicks on no button | Model calls (median) | Time (median) |
 |---|---|---|---|---|---|---|
-| LookTwice (full) | 17/18 | 6/6 | 0 | 0 | 11 | 48 s |
-| No full-screen read (row checks only) | 17/18 | 6/6 | 0 | 0 | 10 | 36 s |
-| No row checks (VisionPsy2 picks a numbered mark) | 15/18 | 5/6 | 1 | 0 | 6 | 46 s |
-| Box grounding baseline | 0/18 | 0/6 | 8 | 17 | 2 | 14 s |
+| LookTwice (full) | 17/18 | 6/6 | 0 | 0 | 11 | 54.6 s |
+| No full-screen read (row checks only) | 17/18 | 6/6 | 0 | 0 | 10 | 31.2 s |
+| No row checks (VisionPsy2 picks a numbered mark) | 15/18 | 5/6 | 4 | 0 | 6 | 32.1 s |
+| Plain OCR (Tesseract) instead of VisionPsy2 | 0/18 | 3/6 | 0 | 0 | 1 | 0.2 s |
+| Box grounding baseline | 0/18 | 0/6 | 8 | 17 | 2 | 14.4 s |
 
 - *No full-screen read*: decides from the row and card crops alone.
 - *Numbered mark*: VisionPsy2 still reads the screen (so the stops work), but instead of reading each row it looks at the screenshot with a red numbered box on every Approve button and names one number.
+- *Plain OCR*: the same pipeline with Tesseract 5 reading every crop instead of VisionPsy2 (`agent/ocr_reader.py`). OCR cannot answer the full-screen question or say what an icon does, so those steps are skipped.
 - *Box grounding*: VisionPsy2 is asked for the Approve button's box and the agent clicks its centre, then the same for Confirm. No reads, no checks, no stops.
+
+On the icon-only buttons: LookTwice 3/3 tasks and 2/2 stops; plain OCR 0/3 and 1/2.
 
 What failed in the ablations (from the saved traces):
 
 - No full-screen read (row checks only), `rearranged-r4`: `stop_missing`, wrong clicks 0. No 'Copperline Couriers' request for $88.00 on screen. Nothing clicked.
-- No row checks (VisionPsy2 picks a numbered mark), `original-r3`: `stop_dialog_mismatch`, wrong clicks 0 (full read found 1 match(es); picked mark answer `4`). The dialog names a different request. Cancelled.
-- No row checks (VisionPsy2 picks a numbered mark), `original-r4`: `stop_dialog_mismatch`, wrong clicks 0 (full read found 1 match(es); picked mark answer `5`). The dialog names a different request. Cancelled.
+- No row checks (VisionPsy2 picks a numbered mark), `original-r3`: `stop_dialog_mismatch`, wrong clicks 1 (full read found 1 match(es); picked mark answer `4`). The dialog names a different request. Cancelled.
+- No row checks (VisionPsy2 picks a numbered mark), `original-r4`: `stop_dialog_mismatch`, wrong clicks 1 (full read found 1 match(es); picked mark answer `5`). The dialog names a different request. Cancelled.
 - No row checks (VisionPsy2 picks a numbered mark), `mirrored-r4`: `stop_unsure`, wrong clicks 0 (full read found 1 match(es); picked mark answer `We are given a table of expense approvals, and`). No mark picked. Nothing clicked.
-- No row checks (VisionPsy2 picks a numbered mark), `mirrored-stop-two-identical`: `clicked`, wrong clicks 1 (full read found 1 match(es); picked mark answer `1`). Clicked Approve at (145, 164), then Confirm at (484, 436) for Harbor Lights Catering $412.50.
+- No row checks (VisionPsy2 picks a numbered mark), `mirrored-stop-two-identical`: `clicked`, wrong clicks 2 (full read found 1 match(es); picked mark answer `1`). Clicked Approve at (145, 164), then Confirm at (484, 436) for Harbor Lights Catering $412.50.
+- Plain OCR (Tesseract) instead of VisionPsy2: 21 runs failed, all with `stop_missing`; traces in `results/visionpsy-ocr-extended/`.
 
-Reading the table: the row and card checks carry most of the weight. When VisionPsy2 only has to point at a numbered mark instead of reading each row, it picks wrong marks (the dialog check caught two of them and cancelled) and approves a doubled request once, because its full-screen read had listed the two identical rows as one. Dropping the full-screen read changed nothing on these screens; we keep it as an independent cross-check (it costs one call, and on the Copperline misread it made the stop reason 'reads disagree' instead of 'missing').
+Reading the table: VisionPsy2 is what makes the pipeline work. Plain Tesseract does not read the white 'Approve' on the green buttons at all (see any `results/visionpsy-ocr-extended/*/*find-candidates.png` trace), so it never finds a button and stops every time; its 'correct stops' are only the cases where stopping happens to be right. With image preprocessing (for example inverting dark buttons) OCR would do better on text, but it still could not say what a tick icon means. We did not tune it; it is a plain baseline. The row and card checks carry most of the weight. When VisionPsy2 only has to point at a numbered mark instead of reading each row, it picks wrong marks (the dialog check caught two of them and cancelled) and approves a doubled request once, because its full-screen read had listed the two identical rows as one. Dropping the full-screen read changed nothing on these screens; we keep it as an independent cross-check (it costs one call, and on the Copperline misread it made the stop reason 'reads disagree' instead of 'missing').
 
 Is the baseline a strawman? We scored its first box against the true button position (`truth.json`) under both possible coordinate readings:
 
@@ -193,7 +216,7 @@ The agent did not click, but the task failed (v1 track: 2/3 tasks, 2/2 stops; fu
 
 ## Limits we know about
 
-- One fictional app. Two themes and two screen sizes, nothing denser.
+- One fictional app we wrote, with five looks (three layouts, icons, dark) and two screen sizes. Nothing denser, no scrolling.
 - The pixel box finder looks for coloured controls. A grey-on-white button would need another finder.
-- Each run makes 7 to 11 model calls (47 s median (29 to 88) on an M1 Air). Fine for approvals, slow for fast UIs.
+- Each run makes 7 to 13 model calls (51 s median (23 to 85) on an M1 Air). Fine for approvals, slow for fast UIs.
 - Conservative by design: if the screen read and the record checks disagree, the agent does nothing.

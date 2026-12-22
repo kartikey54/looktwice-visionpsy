@@ -1,0 +1,65 @@
+[
+  {
+    "purpose": "read screen",
+    "question": "List every expense request on this screen as JSON lines with keys vendor and amount. Include every request, even repeated ones.",
+    "answer": "{\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n,\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Tidewater Rentals\",\n    \"amount\": \"305.75\"\n}",
+    "seconds": 11.16,
+    "image": "01-screen.png"
+  },
+  {
+    "purpose": "label candidates (find)",
+    "question": "Each numbered line shows one small piece of a screen. Read the text in each piece. Answer one line per number, like \"1: text\".",
+    "answer": "1: Larkspur Studio\n2: Exp\n3: Dashboard\n4: Expenses\n5: Projects\n6: (checked)\n7: X\n8: Pending\n9: Settings\n10: (checked)\n11: X\n12: Pending\n13: (checked)\n14: X\n15: Pending\n16: (checked)\n17: X\n18: Pending\n19: (checked)\n20: X\n21: Pending",
+    "seconds": 6.03,
+    "image": "02-find-candidates.png"
+  },
+  {
+    "purpose": "control meaning",
+    "question": "Each numbered line shows one control from a screen. Some show only an icon or a symbol. For each number, say in one word what clicking it most likely does: approve, reject, cancel, confirm, or other. Answer one line per number, like \"1: approve\".",
+    "answer": "1: approve  \n2: Exp  \n3: Dashboard  \n4: Expenses  \n5: Projects  \n6: approve  \n7: reject  \n8: Pending  \n9: Settings  \n10: approve  \n11: reject  \n12: Pending  \n13: approve  \n14: reject  \n15: Pending  \n16: approve  \n17: reject  \n18: Pending  \n19: approve  \n20: reject  \n21: Pending",
+    "seconds": 6.24,
+    "image": "02-find-candidates.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
+    "answer": "Larkspur Studio\nDashboard\nExpenses\nProjects\nSettings",
+    "seconds": 1.34,
+    "image": "03-record.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
+    "answer": "Harbor Lights Cafe\nCoffee order\nTheo Varga\n$214.50\nPending\n[green check mark]\n[red X]",
+    "seconds": 1.82,
+    "image": "04-record.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
+    "answer": "Bluefern Print Shop\nBrochures\nAda Lindqvist\n$412.50\nPending\n[check mark]\n[X]",
+    "seconds": 1.76,
+    "image": "05-record.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
+    "answer": "Copperline Couriers\nParcel delivery\nSam Achebe\n$88.00\nPending\n[green check mark]\n[red X]",
+    "seconds": 1.93,
+    "image": "06-record.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
+    "answer": "Northgate Software\nDesign licences\nLena Moreau\n$1,240.00\nPending\n[green check mark]\n[red X]",
+    "seconds": 2.03,
+    "image": "07-record.png"
+  },
+  {
+    "purpose": "read record",
+    "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
+    "answer": "Tidewater Rentals\nProjector hire\nRavi Castell\n$305.75\nPending\n[green check mark]\n[X]",
+    "seconds": 1.94,
+    "image": "08-record.png"
+  }
+]

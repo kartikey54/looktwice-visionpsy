@@ -3,7 +3,7 @@
   "reason": "Found 2 matching requests that look the same. Asking a person instead of guessing.",
   "click": null,
   "confirmed": null,
-  "seconds": 38.31,
+  "seconds": 48.92,
   "steps": [
     {
       "step": "read",

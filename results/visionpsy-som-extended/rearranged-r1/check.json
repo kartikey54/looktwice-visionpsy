@@ -6,6 +6,10 @@
   "events": [
     {
       "row": "r1",
+      "action": "open"
+    },
+    {
+      "row": "r1",
       "action": "approve"
     }
   ]

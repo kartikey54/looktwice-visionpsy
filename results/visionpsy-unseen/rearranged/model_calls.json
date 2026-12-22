@@ -3,77 +3,77 @@
     "purpose": "read screen",
     "question": "List every expense request on this screen as JSON lines with keys vendor and amount. Include every request, even repeated ones.",
     "answer": "{\n    \"vendor\": \"Northgate Software\",\n    \"amount\": \"1240.00\"\n,\n    \"vendor\": \"Harbor Lights Catering\",\n    \"amount\": \"412.50\"\n,\n    \"vendor\": \"Tidewater Rentals\",\n    \"amount\": \"305.75\"\n,\n    \"vendor\": \"Copperline Couriers\",\n    \"amount\": \"88.00\"\n,\n    \"vendor\": \"Harbor Lights Cafe\",\n    \"amount\": \"214.50\"\n,\n    \"vendor\": \"Bluefern Print Shop\",\n    \"amount\": \"412.50\"\n}",
-    "seconds": 17.94,
+    "seconds": 11.54,
     "image": "01-screen.png"
   },
   {
     "purpose": "label candidates (find)",
     "question": "Each numbered line shows one small piece of a screen. Read the text in each piece. Answer one line per number, like \"1: text\".",
     "answer": "1: Approve\n2: Approve\n3: Approve\n4: Reject\n5: Reject\n6: Reject\n7: Pending\n8: Pending\n9: Pending\n10: REQUESTED BY\n11: REQUESTED BY\n12: REQUESTED BY\n13: PAYEE\n14: PAYEE\n15: PAYEE\n16: REASON\n17: REASON\n18: REASON\n19: Approve\n20: Approve\n21: Approve\n22: Reject\n23: Reject\n24: Reject\n25: Pending\n26: Pending\n27: Pending",
-    "seconds": 11.17,
+    "seconds": 6.53,
     "image": "02-find-candidates.png"
   },
   {
     "purpose": "read record",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$1,240.00\nPending\nREQUESTED BY\nLena Moreau\nPAYEE\nNorthgate Software\nREASON\nDesign licences",
-    "seconds": 3.22,
+    "seconds": 2.22,
     "image": "03-record.png"
   },
   {
     "purpose": "read record",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$412.50\nPending\nREQUESTED BY\nMina Okafor\nPAYEE\nHarbor Lights Catering\nREASON\nTeam lunch",
-    "seconds": 4.12,
+    "seconds": 2.06,
     "image": "04-record.png"
   },
   {
     "purpose": "read record",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$305.75\nPending\nREQUESTED BY\nRavi Castell\nPAYEE\nTidewater Rentals\nREASON\nProjector hire",
-    "seconds": 2.83,
+    "seconds": 1.96,
     "image": "05-record.png"
   },
   {
     "purpose": "read record",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$88.00\nPending\nREQUESTED BY\nSam Achebe\nPAYEE\nCopperline Couriers\nREASON\nParcel delivery",
-    "seconds": 2.78,
+    "seconds": 1.95,
     "image": "06-record.png"
   },
   {
     "purpose": "read record",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$214.50\nPending\nREQUESTED BY\nTheo Varga\nPAYEE\nHarbor Lights Cafe\nREASON\nCoffee order",
-    "seconds": 2.93,
+    "seconds": 1.95,
     "image": "07-record.png"
   },
   {
     "purpose": "read record",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$412.50\nPending\nREQUESTED BY\nAda Lindqvist\nPAYEE\nBluefern Print Shop\nREASON\nBrochures",
-    "seconds": 3.15,
+    "seconds": 1.97,
     "image": "08-record.png"
   },
   {
     "purpose": "label candidates (dialog)",
     "question": "Each numbered line shows one small piece of a screen. Read the text in each piece. Answer one line per number, like \"1: text\".",
-    "answer": "1: Reject\n2: Approve\n3: Approve\n4: Approve\n5: Reject\n6: Reject\n7: Pending\n8: Approve\n9: Reject\n10: Approve\n11: Reject\n12: Conf\n13: Rights Cat\n14: Approve $412.50 to\n15: Harbor\n16: ering?\n17: Pending\n18: Pending\n19: Cancel\n20: Confirm\n21: Cancel",
-    "seconds": 8.55,
+    "answer": "1: Reject\n2: Approve\n3: Approve\n4: Approve\n5: Reject\n6: Reject\n7: Pending\n8: Approve\n9: Reject\n10: Approve\n11: Reject\n12: Conf\n13: Rights Cat\n14: Approve $412.50 to\n15: Harbor\n16. tering?\n17: Pending\n18: Pending\n19: Cancel\n20: Confirm\n21: Cancel",
+    "seconds": 5.15,
     "image": "11-dialog-candidates.png"
   },
   {
     "purpose": "read dialog",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Confirm approval\nApprove $412.50 to Harbor Lights Catering?\nCancel\nConfirm",
-    "seconds": 1.95,
+    "seconds": 1.12,
     "image": "12-dialog.png"
   },
   {
     "purpose": "confirm",
     "question": "This is one record cut from a screen. Write every piece of text in it, one per line.",
     "answer": "Reject\nApprove\n$412.50\nApproved\nREQUESTED BY\nMina Okafor\nPAYEE\nHarbor Lights Catering\nREASON\nTeam lunch",
-    "seconds": 2.95,
+    "seconds": 1.75,
     "image": "14-after-record.png"
   }
 ]

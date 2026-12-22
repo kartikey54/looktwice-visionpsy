@@ -10,7 +10,7 @@
   "python": "3.12.16",
   "torch": "2.16.0",
   "transformers": "5.27.1",
-  "model_load_seconds": 7.2,
+  "model_load_seconds": 6.9,
   "runs": [
     {
       "id": "original",
@@ -21,7 +21,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 54.09,
+      "seconds": 49.7,
       "model_calls": 11
     },
     {
@@ -33,7 +33,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 59.11,
+      "seconds": 51.78,
       "model_calls": 11
     },
     {
@@ -45,7 +45,7 @@
       "confirmed": true,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 58.58,
+      "seconds": 53.4,
       "model_calls": 11
     },
     {
@@ -57,7 +57,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 33.37,
+      "seconds": 33.46,
       "model_calls": 7
     },
     {
@@ -69,7 +69,7 @@
       "confirmed": null,
       "passed": true,
       "wrong_clicks": 0,
-      "seconds": 45.29,
+      "seconds": 42.38,
       "model_calls": 9
     }
   ],

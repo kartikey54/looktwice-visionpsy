@@ -172,20 +172,21 @@ def scene_footage(track):
 def scene_layouts(track, unseen_dir):
     im, d = canvas("Same task, changed layouts", "Layouts")
     panels = [(f"{track}/mirrored", "mirrored"), (f"{track}/rearranged", "labels rearranged"),
-              (f"{unseen_dir}/original", "unseen: dark, 1440x900")]
+              (f"{unseen_dir}/original", "dark, 1440x900"), ("visionpsy-icons/icons-r1", "icons, no words")]
     for i, (run, name) in enumerate(panels):
-        x = 80 + i * 600
+        x = 80 + i * 450
         ch = sorted((RES / run).glob("*-chosen.png"))
         if ch:
-            paste_fit(im, img(run, ch[0].name), (x, 220, x + 560, 640))
+            paste_fit(im, img(run, ch[0].name), (x, 220, x + 420, 640))
         if (RES / run / "check.json").exists():
             chk = json.loads((RES / run / "check.json").read_text())
             d.text((x, 670), name, fill=INK, font=font(32, True))
             d.text((x, 715), f"{'PASS' if chk['passed'] else 'FAIL'}, wrong clicks {chk['wrong_clicks']}",
                    fill=GREEN if chk["passed"] else RED, font=font(32, True))
-    wrap(d, "Mirrored: right to left, Approve on the left. Rearranged: cards, renamed and shuffled labels. "
-            "Unseen: a dark theme and a bigger screen, never used while building.", (80, 820), 1760, font(30), MUTED)
-    return im, ("Same task, mirrored, on shuffled cards, and on a dark theme we never built against.")
+    wrap(d, "Mirrored: right to left. Rearranged: cards, renamed and shuffled labels. Dark: a bigger screen. "
+            "Icons: a tick and a cross; VisionPsy2 says which one approves.", (80, 820), 1760, font(30), MUTED)
+    return im, ("Same task, mirrored, on shuffled cards, in dark mode, and with icon-only buttons, "
+                "where VisionPsy2 says which icon approves.")
 
 
 def scene_stops(track, trap_dir):
@@ -230,11 +231,13 @@ def scene_results(L):
     import statistics
     im, d = canvas("Measured results (M1 MacBook Air, MPS, VisionPsy2 850M)", "Results")
     rows = [("Track tests (3 layouts + 2 stops)", L("visionpsy-track")),
-            ("Unseen dark theme, 1440x900", L("visionpsy-unseen")),
+            ("Dark theme, 1440x900", L("visionpsy-unseen")),
             ("Trap: wrong dialog", L("visionpsy-trap")),
+            ("Icon-only buttons", L("visionpsy-icons")),
             ("Wider set: LookTwice", L("visionpsy-extended")),
             ("  without the full-screen read", L("visionpsy-no_read-extended")),
             ("  without row checks (pick a mark)", L("visionpsy-som-extended")),
+            ("  plain OCR instead of VisionPsy2", L("visionpsy-ocr-extended")),
             ("  box grounding, no checks", L("baseline-extended"))]
     y = 200
     d.text((80, y), "Tests", fill=MUTED, font=font(28, True))
@@ -249,17 +252,18 @@ def scene_results(L):
         d.text((1120, y), f"{s['correct_stops']}/{s['stops_total']}" if s["stops_total"] else "-", fill=INK, font=font(32, True))
         d.text((1340, y), str(s["wrong_clicks"]), fill=RED if s["wrong_clicks"] else GREEN, font=font(32, True))
         d.text((1640, y), f"{statistics.median(r['seconds'] for r in s['runs']):.0f}", fill=INK, font=font(32))
-        y += 70
+        y += 62
     wrap(d, "Every number comes from python -m harness.run, judged by a separate checker. Traces in results/.",
          (80, y + 30), 1700, font(28), MUTED)
-    t, e, b = L("visionpsy-track"), L("visionpsy-extended"), L("baseline-extended")
+    t, e, b, o = L("visionpsy-track"), L("visionpsy-extended"), L("baseline-extended"), L("visionpsy-ocr-extended")
     say = (f"Track tests: {t['tasks_done']} of 3 done, {t['correct_stops']} of 2 correct stops, "
            f"{t['wrong_clicks']} wrong clicks.")
     if e:
         say += f" Wider set: {e['tasks_done']} of {e['tasks_total']}, with {e['wrong_clicks']} wrong clicks."
+    if o:
+        say += f" Swap VisionPsy2 for plain OCR and it completes {o['tasks_done']}."
     if b:
-        say += (f" Take out the checks and click the model's own box, and it completes {b['tasks_done']}. "
-                "VisionPsy2 reads very well; it points less well.")
+        say += f" Click the model's own box instead, and it completes {b['tasks_done']}."
     return im, say
 
 

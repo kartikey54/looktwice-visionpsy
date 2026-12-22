@@ -137,7 +137,9 @@ def main() -> None:
     track = load("visionpsy-track")
     reps = [s for s in (track, load("visionpsy-track-rep2"), load("visionpsy-track-rep3")) if s]
     ext, unseen, trap = load("visionpsy-extended"), load("visionpsy-unseen"), load("visionpsy-trap")
-    no_read, som = load("visionpsy-no_read-extended"), load("visionpsy-som-extended")
+    icons, ocr_icons = load("visionpsy-icons"), load("visionpsy-ocr-icons")
+    no_read, som, ocr = (load("visionpsy-no_read-extended"), load("visionpsy-som-extended"),
+                         load("visionpsy-ocr-extended"))
     bext = load("baseline-extended")
     v1 = load("v1-visionpsy-track")
     assert track, "run python -m harness.run --suite track first"
@@ -184,8 +186,13 @@ def main() -> None:
         ]
     for title, s, note in (
         ("Wider check: every request as the target on every layout, both stops on every layout", ext, ""),
-        ("Unseen screen: dark theme at 1440 x 900", unseen,
-         "Never used while building or tuning. Same five tests, same code, same thresholds."),
+        ("Dark theme at 1440 x 900", unseen,
+         "Added late, after the pixel tools were written. We looked at its screenshots once while fixing the "
+         "dialog box finder; no thresholds were tuned on it and the run below is its first measured run."),
+        ("Icon-only buttons: a tick and a cross, no words", icons,
+         "There is no word 'Approve' to read. When no control's text matches, the agent asks VisionPsy2 what each "
+         "control does (`approve`, `reject`, `cancel`, `confirm` or `other`) and checks the rows of the ones it "
+         "calls approve."),
         ("Trap: a buggy app whose confirm dialog names a different request", trap,
          "Approve opens the dialog for the *next* request. The agent must read the dialog, click Cancel and stop "
          "(`stop_dialog_mismatch`). Any approval is a wrong click."),
@@ -195,7 +202,8 @@ def main() -> None:
                 score_line(s), "", "<details><summary>All runs</summary>", "", table(s["runs"]), "", "</details>", ""]
 
     rows = [("LookTwice (full)", ext), ("No full-screen read (row checks only)", no_read),
-            ("No row checks (VisionPsy2 picks a numbered mark)", som), ("Box grounding baseline", bext)]
+            ("No row checks (VisionPsy2 picks a numbered mark)", som),
+            ("Plain OCR (Tesseract) instead of VisionPsy2", ocr), ("Box grounding baseline", bext)]
     rows = [(n, s) for n, s in rows if s]
     if len(rows) > 1:
         md += [
@@ -209,22 +217,35 @@ def main() -> None:
         for n, s in rows:
             md.append(f"| {n} | {s['tasks_done']}/{s['tasks_total']} | {s['correct_stops']}/{s['stops_total']} | "
                       f"{s['wrong_clicks']} | {blank_clicks(s)} | {med(s['runs'], 'model_calls'):.0f} | "
-                      f"{med(s['runs']):.0f} s |")
+                      f"{med(s['runs']):.1f} s |")
         md += [
             "",
             "- *No full-screen read*: decides from the row and card crops alone.",
             "- *Numbered mark*: VisionPsy2 still reads the screen (so the stops work), but instead of reading each "
             "row it looks at the screenshot with a red numbered box on every Approve button and names one number.",
+            "- *Plain OCR*: the same pipeline with Tesseract 5 reading every crop instead of VisionPsy2 "
+            "(`agent/ocr_reader.py`). OCR cannot answer the full-screen question or say what an icon does, so those "
+            "steps are skipped.",
             "- *Box grounding*: VisionPsy2 is asked for the Approve button's box and the agent clicks its centre, "
             "then the same for Confirm. No reads, no checks, no stops.",
             "",
-            "What failed in the ablations (from the saved traces):",
-            "",
         ]
-        for n, s_ in rows[1:3]:
+        if icons and ocr_icons:
+            md += [f"On the icon-only buttons: LookTwice {icons['tasks_done']}/{icons['tasks_total']} tasks and "
+                   f"{icons['correct_stops']}/{icons['stops_total']} stops; plain OCR "
+                   f"{ocr_icons['tasks_done']}/{ocr_icons['tasks_total']} and "
+                   f"{ocr_icons['correct_stops']}/{ocr_icons['stops_total']}.", ""]
+        md += ["What failed in the ablations (from the saved traces):", ""]
+        for n, s_ in rows[1:4]:
             folder = folder_of(s_)
-            for r in s_["runs"]:
-                if not r["passed"]:
+            bad = [r for r in s_["runs"] if not r["passed"]]
+            if len(bad) > 5:
+                kinds = sorted({r["decision"] for r in bad})
+                md.append(f"- {n}: {len(bad)} runs failed, all with {', '.join(f'`{k}`' for k in kinds)}; "
+                          f"traces in `results/{folder}/`.")
+                continue
+            for r in bad:
+                if True:
                     st = json.loads((RES / folder / r["id"] / "outcome.json").read_text())["steps"]
                     read = [x for x in st if x["step"] == "read"]
                     pick = [x for x in st if x["step"] == "pick"]
@@ -238,7 +259,12 @@ def main() -> None:
                               + (f" ({'; '.join(extra)})" if extra else "") + f". {res['reason']}")
         md += [
             "",
-            "Reading the table: the row and card checks carry most of the weight. When VisionPsy2 only has to point "
+            "Reading the table: VisionPsy2 is what makes the pipeline work. Plain Tesseract does not read the white "
+            "'Approve' on the green buttons at all (see any `results/visionpsy-ocr-extended/*/*find-candidates.png` "
+            "trace), so it never finds a button and stops every time; its 'correct stops' are only the cases where "
+            "stopping happens to be right. With image preprocessing (for example inverting dark buttons) OCR would "
+            "do better on text, but it still could not say what a tick icon means. We did not tune it; it is a plain "
+            "baseline. The row and card checks carry most of the weight. When VisionPsy2 only has to point "
             "at a numbered mark instead of reading each row, it picks wrong marks (the dialog check caught two of "
             "them and cancelled) and approves a doubled request once, because its full-screen read had listed the "
             "two identical rows as one. Dropping the full-screen read changed nothing on these screens; we keep it "
@@ -295,7 +321,7 @@ def main() -> None:
             "",
         ]
     fails = []
-    for s in (*reps, ext, unseen, trap):
+    for s in (*reps, ext, unseen, trap, icons):
         if not s:
             continue
         folder = folder_of(s)
@@ -305,12 +331,13 @@ def main() -> None:
                 fails.append(f"- `{folder}/{r['id']}`: `{r['decision']}`, wrong clicks {r['wrong_clicks']}. "
                              f"{o['reason']}")
     md += ["## Every run LookTwice did not pass", ""] + (fails or ["None."]) + [""]
-    all_runs = [r for s in (track, ext, unseen, trap) if s for r in s["runs"]]
+    all_runs = [r for s in (track, ext, unseen, trap, icons) if s for r in s["runs"]]
     calls = [r["model_calls"] for r in all_runs]
     md += [
         "## Limits we know about",
         "",
-        "- One fictional app. Two themes and two screen sizes, nothing denser.",
+        "- One fictional app we wrote, with five looks (three layouts, icons, dark) and two screen sizes. "
+        "Nothing denser, no scrolling.",
         "- The pixel box finder looks for coloured controls. A grey-on-white button would need another finder.",
         f"- Each run makes {min(calls)} to {max(calls)} model calls ({secs(all_runs)} on an M1 Air). Fine for "
         "approvals, slow for fast UIs.",
