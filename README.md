@@ -120,9 +120,9 @@ Each run writes `results/<agent>-<suite>/<test>/`: every screenshot and crop, `m
 
 To watch the app yourself: `python -m app.server` and open http://127.0.0.1:8765.
 
-## What we built this week, and what we reused
+## What we built, and what we reused
 
-Built: the fictional approvals app (three layouts, two stop cases, a confirm dialog, a dark theme, a buggy-dialog trap), the agent and its decision rule, the pixel box finder and record grower, the separate checker, the harness, two ablations, the baseline, the tests, the report and the video.
+Built before the hackathon week (tag `pre-hackathon-2026-12-22`): the fictional approvals app (three layouts, two stop cases, a confirm dialog, a dark theme, a buggy-dialog trap), the agent and its decision rule, the pixel box finder and record grower, the separate checker, the harness, two ablations, the baseline, the tests, the report and the video.
 
 Reused: VisionPsy2 850M with the official Transformers example, Playwright for screenshots and clicks, Pillow and NumPy, the DejaVu Sans font (bundled so the images the model reads are the same on every OS), and Tesseract for the OCR ablation only. No cloud model, no second planner model.
 
